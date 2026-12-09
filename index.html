@@ -1,0 +1,2106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MICROLIVE: La aventura de ver lo invisible</title>
+    <link rel="icon" type="image/png" href="img/web_icono.png">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .dropdown:hover .dropdown-menu { display: block; }
+        .hidden-section { display: none !important; }
+        .page-section { scroll-margin-top: 5rem; }
+        /* Smooth fade transition */
+        .fade-in { animation: fadeIn 0.4s ease-in; }
+        /* Degradado de Instagram al pasar el ratón */
+        .ig-link:hover svg {
+            fill: url(#ig-gradient);
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        /* Efecto hover sutil para las tarjetas de Actividades */
+        #actividades .bg-white {
+            transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+        }
+        #actividades .bg-white:hover {
+            border-color: #d8b4fe; /* Morado muy suave (purple-300) */
+            box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.08);
+            transform: translateY(-1px);
+        }
+        /* Efecto hover para las tarjetas y enlaces de Medios */
+        #medios .rounded-2xl {
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        #medios .rounded-2xl:hover {
+            border-color: #cbd5e1; /* Borde un poco más marcado */
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+            transform: translateY(-2px);
+        }
+        #medios ul li a {
+            padding: 0.5rem 0.75rem;
+            margin: -0.5rem -0.75rem;
+            border-radius: 0.75rem;
+            transition: background-color 0.15s ease;
+        }
+        #medios ul li a:hover {
+            background-color: #f1f5f9;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+
+    <!-- Encabezado y Menú -->
+    <header class="fixed w-full top-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm border-b border-purple-100">
+        <!-- Definición del degradado de Instagram -->
+        <svg width="0" height="0" class="absolute">
+            <defs>
+                <radialGradient id="ig-gradient" cx="35%" cy="105%" r="135%">
+                    <stop offset="0%" stop-color="#feda75"/>
+                    <stop offset="25%" stop-color="#fa7e1e"/>
+                    <stop offset="50%" stop-color="#d62976"/>
+                    <stop offset="75%" stop-color="#962fbf"/>
+                    <stop offset="100%" stop-color="#4f5bd5"/>
+                </radialGradient>
+            </defs>
+        </svg>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#inicio" aria-label="Inicio - MICROLIVE" class="flex items-center hover:opacity-85 transition">
+                        <img src="img/logo_microlive_transparente.png" alt="MICROLIVE" class="h-12 sm:h-16 w-auto object-contain">
+                    </a>
+                </div>
+                
+                <!-- Navegación Principal (PC) -->
+                <nav class="hidden md:flex space-x-8 items-center">
+                    <a href="#inicio" class="text-slate-600 hover:text-purple-600 font-semibold text-sm uppercase tracking-wide transition">Inicio</a>
+                    <a href="#sedes" class="text-slate-600 hover:text-purple-600 font-semibold text-sm uppercase tracking-wide transition">Las Sedes</a>
+                    <a href="#actividades" class="text-slate-600 hover:text-purple-600 font-semibold text-sm uppercase tracking-wide transition">Actividades</a>
+                    <a href="#medios" class="text-slate-600 hover:text-purple-600 font-semibold text-sm uppercase tracking-wide transition">Medios</a>
+                    <a href="#galeria" class="text-slate-600 hover:text-purple-600 font-semibold text-sm uppercase tracking-wide transition">Galería</a>
+                    <a href="#material" class="text-slate-600 hover:text-purple-600 font-semibold text-sm uppercase tracking-wide transition">Material</a>
+                </nav>
+
+                <!-- RRSS (PC) -->
+                <div class="hidden md:flex space-x-4 items-center">
+                    <a href="https://x.com/IndustrialesCR" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" class="text-slate-400 hover:text-slate-900 transition">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </a>
+                    <a href="https://www.instagram.com/industriales.cr/?hl=es" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-slate-400 ig-link transition">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    </a>
+                </div>
+
+                <!-- Botón Hamburguesa (Móvil) -->
+                <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Abrir menú" class="md:hidden p-2 rounded-lg text-slate-600 hover:text-purple-600 hover:bg-slate-100 transition">
+                    <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable (Móvil) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 shadow-lg">
+            <nav class="px-4 pt-2 pb-4 space-y-1">
+                <a href="#inicio" class="block px-3 py-2.5 rounded-lg text-slate-600 hover:bg-purple-50 hover:text-purple-600 font-semibold text-sm uppercase tracking-wide transition">Inicio</a>
+                <a href="#sedes" class="block px-3 py-2.5 rounded-lg text-slate-600 hover:bg-purple-50 hover:text-purple-600 font-semibold text-sm uppercase tracking-wide transition">Las Sedes</a>
+                <a href="#actividades" class="block px-3 py-2.5 rounded-lg text-slate-600 hover:bg-purple-50 hover:text-purple-600 font-semibold text-sm uppercase tracking-wide transition">Actividades</a>
+                <a href="#medios" class="block px-3 py-2.5 rounded-lg text-slate-600 hover:bg-purple-50 hover:text-purple-600 font-semibold text-sm uppercase tracking-wide transition">Medios</a>
+                <a href="#galeria" class="block px-3 py-2.5 rounded-lg text-slate-600 hover:bg-purple-50 hover:text-purple-600 font-semibold text-sm uppercase tracking-wide transition">Galería</a>
+                <a href="#material" class="block px-3 py-2.5 rounded-lg text-slate-600 hover:bg-purple-50 hover:text-purple-600 font-semibold text-sm uppercase tracking-wide transition">Material</a>
+                <div class="flex items-center gap-5 px-3 pt-3 mt-2 border-t border-slate-100">
+                    <a href="https://x.com/IndustrialesCR" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" class="text-slate-400 hover:text-slate-900 transition">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </a>
+                    <a href="https://www.instagram.com/industriales.cr/?hl=es" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-slate-400 ig-link transition">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-grow pt-20">
+        
+        <!-- ==================== PÁGINA 1: INICIO ==================== -->
+        <section id="inicio" class="page-section fade-in">
+            <!-- Hero -->
+            <div class="relative bg-slate-900 text-white overflow-hidden">
+                <div class="absolute inset-0">
+                    <img src="img/00_Imagen web EXPOSICIÓN MICROLIVE nov.png.jpg" class="w-full h-full object-cover opacity-20" alt="Microscopio abstracto">
+                    <div class="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/90 to-transparent"></div>
+                </div>
+                <div class="relative max-w-7xl mx-auto px-4 py-24 sm:px-6 lg:px-8">
+                    <h1 class="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight mb-6 max-w-3xl">
+                        La aventura de <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">ver lo invisible</span>
+                    </h1>
+                    <p class="text-xl text-slate-300 mb-8 max-w-2xl leading-relaxed">
+                        Un recorrido único que reúne ciencia, arte e Inteligencia Artificial impulsado por el CSIC y la UCLM. Una triple exposición en Ciudad Real para explorar el microcosmos.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#sedes" class="px-8 py-3 bg-purple-600 text-white font-semibold rounded hover:bg-purple-500 transition">Explorar Sedes</a>
+                        <a href="#actividades" class="px-8 py-3 bg-white/10 text-white font-semibold rounded hover:bg-white/20 transition backdrop-blur-md">Ver Actividades</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Intro Info -->
+            <div class="max-w-7xl mx-auto px-4 py-20 sm:px-6 lg:px-8">
+                <div class="grid md:grid-cols-3 gap-10">
+                    <div class="md:col-span-1">
+                        <h2 class="text-3xl font-bold text-slate-900 mb-4">El Proyecto</h2>
+                        <p class="text-slate-600 leading-relaxed mb-4">
+                            <strong>MICROLIVE</strong> es un proyecto de divulgación científica desarrollado por el grupo de investigación <strong>VISILAB</strong> de la Universidad de Castilla-La Mancha (UCLM) y financiado por la <strong>Fundación Española para la Ciencia y la Tecnología (FECYT)</strong>. Su objetivo es conectar microscopía, arte e inteligencia artificial para ayudar a observar y comprender el mundo invisible.
+                        </p>
+                        <p class="text-slate-600 leading-relaxed mb-4">
+                            La exposición tiene su origen en <em>"El universo de lo invisible"</em> (Casa de las Ciencias de Logroño), una iniciativa promovida por el Instituto de Estudios Riojanos a partir del material de <strong>Proyecto Agua</strong> (Antonio Guillén) y <strong>La Casa de la Imagen</strong> (Jesús Rocandio).
+                        </p>
+                        <p class="text-slate-600 leading-relaxed">
+                            En Ciudad Real, esta triple muestra está impulsada por <strong>Mª Gloria Bueno García</strong> (directora de VISILAB junto a Óscar Déniz Suárez, en la ETSII-UCLM) junto con <strong>Gabriel Cristóbal</strong> (Instituto de Óptica, CSIC) y la colaboración de numerosas instituciones científicas y laboratorios.
+                        </p>
+                    </div>
+                    <div class="md:col-span-2">
+                        <div class="bg-white p-5 sm:p-8 rounded-2xl shadow-sm border border-slate-100 flex flex-col">
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="text-sm font-bold text-slate-400 uppercase tracking-widest">Un vistazo a las exposiciones</span>
+                                <span class="text-xs text-slate-400 hidden sm:inline">Haz clic en la foto para ampliar</span>
+                            </div>
+
+                            <!-- Visor del pase de diapositivas -->
+                            <div class="relative w-full aspect-[4/3] sm:aspect-video bg-slate-900 rounded-xl overflow-hidden shadow-lg group cursor-zoom-in" onclick="openCurrentExpoSlide()">
+                                <img id="expo-slide-a" src="img/IMG_0141.jpg" alt="Exposición MICROLIVE"
+                                    class="absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-in-out opacity-100">
+                                <img id="expo-slide-b" alt=""
+                                    class="absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-in-out opacity-0">
+
+                                <!-- Etiqueta de la sala -->
+                                <span id="expo-slide-badge" class="absolute top-3 left-3 z-10 px-3 py-1 rounded-full text-xs font-bold text-white bg-blue-600/90 backdrop-blur-sm shadow-md pointer-events-none">
+                                    Sala ACUA (UCLM)
+                                </span>
+
+                                <!-- Flechas discretas sobre la imagen -->
+                                <button onclick="event.stopPropagation(); prevExpoSlide()" aria-label="Foto anterior" class="absolute left-2.5 top-1/2 -translate-y-1/2 z-10 p-2 rounded-full bg-slate-900/45 hover:bg-slate-900/75 text-white transition">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                                </button>
+                                <button onclick="event.stopPropagation(); nextExpoSlide()" aria-label="Foto siguiente" class="absolute right-2.5 top-1/2 -translate-y-1/2 z-10 p-2 rounded-full bg-slate-900/45 hover:bg-slate-900/75 text-white transition">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                                </button>
+                            </div>
+
+                            <!-- Barra inferior con botón de Pausar/Reanudar -->
+                            <div class="flex items-center justify-between mt-4 gap-4">
+                                <p id="expo-slide-caption" class="text-sm font-semibold text-slate-700 truncate">Sala ACUA (UCLM)</p>
+                                <button id="expo-play-btn" onclick="toggleExpoSlideshow()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition flex-shrink-0">
+                                    <svg id="expo-icon-pause" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+                                    <svg id="expo-icon-play" class="w-3.5 h-3.5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                    <span id="expo-play-text">Pausar</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ==================== PÁGINA 2: SEDES (EL PROYECTO) ==================== -->
+        <section id="sedes" class="page-section hidden-section fade-in bg-white">
+            <!-- Cabecera con imagen difuminada -->
+            <div class="relative bg-slate-900 text-white overflow-hidden">
+                <div class="absolute inset-0">
+                    <img src="img/BIBLIOTECA_1.jpg" class="w-full h-full object-cover opacity-50 blur-[2px] scale-105" alt="Espacios expositivos MICROLIVE">
+                    <div class="absolute inset-0 bg-gradient-to-b from-slate-900/60 to-slate-900/90"></div>
+                </div>
+                <div class="relative max-w-7xl mx-auto px-4 py-16 sm:px-6 lg:px-8 text-center">
+                    <h2 class="text-sm font-bold text-purple-400 uppercase tracking-widest mb-2">Triple Exposición</h2>
+                    <h3 class="text-4xl font-extrabold text-white">Un proyecto en tres espacios</h3>
+                    <p class="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-2xl sm:rounded-full bg-white/10 text-purple-200 border border-white/15 backdrop-blur-sm text-sm font-medium">
+                        <img src="img/auriculares.png" alt="Audioguías" class="w-5 h-5 object-contain brightness-0 invert">
+                        La Sala ACUA y la ETSII cuentan con audioguías para acompañar tu recorrido.
+                    </p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 py-16 sm:px-6 lg:px-8">
+
+                <div class="space-y-24">
+                    <!-- Sede 1: ACUA -->
+                    <div class="grid md:grid-cols-2 gap-12 items-center">
+                        <div>
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                                </div>
+                                <h4 class="text-3xl font-bold text-slate-900">Sala ACUA (UCLM)</h4>
+                            </div>
+                            <p class="text-lg font-semibold text-blue-600 mb-4">"De las primeras lentes a la microscopía moderna para comprender nuestro entorno"</p>
+                            <p class="text-slate-600 mb-4">
+                                El núcleo expositivo. Un recorrido histórico desde los pioneros de la ilustración y la microscopía (Hoefnagel, Hooke, Van Leeuwenhoek, Haeckel) y las primeras microfotografías (Bertsch y Kerr), hasta la investigación actual.
+                            </p>
+                            <ul class="list-disc pl-5 text-slate-600 space-y-2">
+                                <li><strong>Historia en España y Castilla-La Mancha:</strong> Homenaje a figuras clave como Ramón y Cajal, Luis Simarro, Pío del Río Hortega, Mariano de la Paz Graells y pioneros locales (Novalbos, Muñoz Urra y López Mateos).</li>
+                                <li><strong>Instrumental y ciencia actual:</strong> Vitrinas con la evolución de los microscopios (de latón, Zeiss, Leitz, un microscopio de proyección de 1930) y bibliografía histórica, junto a trabajos actuales de centros de investigación españoles.</li>
+                                <li><strong>Fechas:</strong> Del 5 de noviembre al 14 de diciembre.</li>
+                                <li><strong>Horario:</strong> X-V de 17:30 a 21:00h. Sábados: 11:30-14:00h y 17:30-21:00h. Entrada libre.</li>
+                                <li><strong>Ubicación:</strong> C/ Cardenal Monescillo, 16, Ciudad Real (<a href="https://maps.google.com/?q=Sala+ACUA+UCLM+Ciudad+Real" target="_blank" class="text-blue-600 hover:underline">Ver mapa</a>).</li>
+                            </ul>
+                            <div class="mt-6">
+                                <button onclick="openQrModal('acua')" class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 font-semibold text-sm transition shadow-sm">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
+                                    Ver QR de la audioguía
+                                </button>
+                            </div>
+                        </div>
+                        <div>
+                            <img src="img/SALA_ACUA_2.jpg" onclick="openLightbox(this.src, this.alt, true)" class="rounded-2xl shadow-xl cursor-zoom-in hover:opacity-95 transition" alt="Exposición Sala ACUA">
+                        </div>
+                    </div>
+
+                    <hr class="border-slate-200">
+
+                    <!-- Sede 2: ETSII -->
+                    <div class="grid md:grid-cols-2 gap-12 items-center">
+                        <div class="space-y-4 order-2 md:order-1">
+                            <img src="img/ETSII_vacia_1.jpg" onclick="openLightbox(this.src, this.alt, true)" class="rounded-2xl shadow-xl w-full h-64 object-cover cursor-zoom-in hover:opacity-95 transition" alt="Exposición ETSII">
+                            <img src="img/ETSII_vacia_2.jpg" onclick="openLightbox(this.src, this.alt, true)" class="rounded-2xl shadow-xl w-full h-64 object-cover cursor-zoom-in hover:opacity-95 transition" alt="Zona práctica y talleres ETSII">
+                        </div>
+                        <div class="order-1 md:order-2">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <img src="img/microscopio.png" alt="Microscopio" class="w-7 h-7 object-contain" style="filter: brightness(0) saturate(100%) invert(21%) sepia(88%) saturate(3825%) hue-rotate(351deg) brightness(80%) contrast(91%);">
+                                </div>
+                                <h4 class="text-3xl font-bold text-slate-900">ETS de Ingeniería Industrial</h4>
+                            </div>
+                            <p class="text-lg font-semibold text-red-600 mb-4">"Un universo a otra escala": iluminación, aplicaciones e IA</p>
+                            <p class="text-slate-600 mb-4">
+                                Esta sede es eminentemente tecnológica y práctica. A través de grandes paneles y vitrinas, muestra instrumental de microscopía electrónica de barrido, condensadores, objetivos, un microscopio de proyección y la evolución de las cámaras (desde película hasta WiFi), además de albergar los talleres con institutos.
+                            </p>
+                            <ul class="list-disc pl-5 text-slate-600 space-y-2">
+                                <li><strong>Iluminación y aplicaciones:</strong> Recorrido por técnicas como campo claro y oscuro, contraste de fase, polarización, fluorescencia o confocal, aplicadas a medicina, arqueología, petrología, biología y genética.</li>
+                                <li><strong>Inteligencia Artificial, 3D y computación en borde:</strong> Creación de imágenes 3D y uso de microscopía digital de bajo coste con computación en borde y modelos de IA (desarrollados en la UCLM) para capturar y analizar imágenes de forma accesible, automatizar recuentos, detectar estomas vegetales o leer pequeños caracteres (OCR).</li>
+                                <li><strong>Legado científico:</strong> Complementado con cuatro grabados de Santiago Ramón y Cajal cedidos por el Museo Nacional de Ciencias Naturales y la Fundación Cajal.</li>
+                                <li><strong>Formato de visita:</strong> Espacio orientado especialmente a visitas concertadas con centros educativos, combinando un recorrido inicial por la exposición con una sesión práctica en laboratorio.</li>
+                                <li><strong>Ubicación:</strong> Av. Camilo José Cela, s/n (Edificio Politécnico), Ciudad Real (<a href="https://maps.google.com/?q=ETSII+Ciudad+Real" target="_blank" class="text-red-600 hover:underline">Ver mapa</a>).</li>
+                            </ul>
+                            <div class="mt-6">
+                                <button onclick="openQrModal('etsii')" class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-semibold text-sm transition shadow-sm">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
+                                    Ver QR de las audioguías (3)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="border-slate-200">
+
+                    <!-- Sede 3: Biblioteca -->
+                    <div class="grid md:grid-cols-2 gap-12 items-center">
+                        <div>
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-12 h-12 bg-orange-100 text-orange-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                                </div>
+                                <h4 class="text-3xl font-bold text-slate-900">Biblioteca Pública del Estado</h4>
+                            </div>
+                            <p class="text-lg font-semibold text-orange-600 mb-4">"Imágenes que revelan mundos. Ciencia, arte y belleza a otra escala"</p>
+                            <p class="text-slate-600 mb-4">
+                                Ubicada en el salón de actos, esta muestra resalta la belleza plástica y el valor artístico de la microscopía, uniendo ilustraciones históricas (desde Hoefnagel en el s. XVI, Hooke, Haeckel y Cajal) con la fotografía científica contemporánea.
+                            </p>
+                            <ul class="list-disc pl-5 text-slate-600 space-y-2">
+                                <li><strong>Ilustración y fotografía de autor:</strong> Obras de referentes como Luis Monje, Gerardo Meiro, Ángel Navarro (premio Nikon), Antonio Guillén, Fred Mitchell, Klaus Kemp y Dani Peck, junto a ilustraciones a mano de María León y Iara Chapuis.</li>
+                                <li><strong>Arte 3D y accesibilidad:</strong> Vitrinas con bocetos, preparaciones, esculturas tridimensionales y el <em>Proyecto Symbiotic</em> (UCM), diseñado para acercar el mundo microscópico a personas invidentes.</li>
+                                <li><strong>Fechas:</strong> Del 5 de noviembre al 1 de diciembre.</li>
+                                <li><strong>Horario:</strong> X-V de 8:30 a 21:00h. Sábados: 9:00-14:00h. Entrada libre.</li>
+                                <li><strong>Ubicación:</strong> Av. del Ferrocarril, s/n, Ciudad Real (<a href="https://maps.google.com/?q=Biblioteca+Publica+del+Estado+Ciudad+Real" target="_blank" class="text-orange-600 hover:underline">Ver mapa</a>).</li>
+                            </ul>
+                        </div>
+                        <div class="space-y-4">
+                            <img src="img/BIBLIOTECA_1.jpg" onclick="openLightbox(this.src, this.alt, true)" class="rounded-2xl shadow-xl w-full h-64 object-cover cursor-zoom-in hover:opacity-95 transition" alt="Exposición Biblioteca - Vista 1">
+                            <img src="img/BIBLIOTECA_2.jpg" onclick="openLightbox(this.src, this.alt, true)" class="rounded-2xl shadow-xl w-full h-64 object-cover cursor-zoom-in hover:opacity-95 transition" alt="Exposición Biblioteca - Vista 2">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PÁGINA 3: ACTIVIDADES ==================== -->
+        <section id="actividades" class="page-section hidden-section fade-in bg-slate-50">
+            <!-- Cabecera con imagen difuminada -->
+            <div class="relative bg-slate-900 text-white overflow-hidden">
+                <div class="absolute inset-0">
+                    <img src="img/visita_2_1.jpg" class="w-full h-full object-cover opacity-50 blur-[2px] scale-105" alt="Talleres y actividades">
+                    <div class="absolute inset-0 bg-gradient-to-b from-slate-900/60 to-slate-900/90"></div>
+                </div>
+                <div class="relative max-w-7xl mx-auto px-4 py-16 sm:px-6 lg:px-8 text-center">
+                    <h2 class="text-sm font-bold text-purple-400 uppercase tracking-widest mb-2">Programación</h2>
+                    <h3 class="text-4xl font-extrabold text-white">Actividades</h3>
+                    <p class="text-slate-300 mt-4 max-w-2xl mx-auto">Charlas, talleres en Ciudad Real y Madrid, y visitas escolares.</p>
+                </div>
+            </div>
+
+            <div class="max-w-4xl mx-auto px-4 py-14 sm:px-6 lg:px-8">
+
+                <!-- Submenú de categorías -->
+                <div class="flex flex-wrap justify-center gap-3 mb-12">
+                    <button onclick="showActivityTab('charlas')" id="tab-charlas" class="activity-tab px-5 py-2.5 rounded-full text-sm font-semibold transition bg-purple-600 text-white shadow-sm hover:bg-purple-700">
+                        Charlas (3)
+                    </button>
+                    <button onclick="showActivityTab('talleres')" id="tab-talleres" class="activity-tab px-5 py-2.5 rounded-full text-sm font-semibold transition bg-white text-slate-600 border border-slate-200 hover:border-purple-300 hover:text-purple-600">
+                        Talleres (4)
+                    </button>
+                    <button onclick="showActivityTab('visitas')" id="tab-visitas" class="activity-tab px-5 py-2.5 rounded-full text-sm font-semibold transition bg-white text-slate-600 border border-slate-200 hover:border-purple-300 hover:text-purple-600">
+                        Visitas Escolares ETSII
+                    </button>
+                    <button onclick="showActivityTab('todas')" id="tab-todas" class="activity-tab px-5 py-2.5 rounded-full text-sm font-semibold transition bg-white text-slate-600 border border-slate-200 hover:border-purple-300 hover:text-purple-600">
+                        Ver todo
+                    </button>
+                </div>
+
+                <!-- ========== SUBSECCIÓN 1: CHARLAS ========== -->
+                <div id="panel-charlas" class="activity-panel space-y-6 fade-in">
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col md:flex-row gap-6">
+                        <div class="md:w-1/4 border-b md:border-b-0 md:border-r border-slate-100 pb-4 md:pb-0 md:pr-4 flex flex-col justify-center">
+                            <span class="text-sm font-bold text-purple-600 uppercase tracking-wider">Sábado 7 Nov</span>
+                            <span class="text-xl font-light text-slate-800">10:00 – 10:40 h</span>
+                            <span class="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded inline-block mt-2 w-max">Ciudad Real</span>
+                        </div>
+                        <div class="md:w-3/4">
+                            <h4 class="text-xl font-bold text-slate-900 mb-2">"Del microscopio de Hooke a los microscopios de bajo coste: una historia de descubrimientos"</h4>
+                            <p class="text-slate-600 text-sm mb-2">Ponente: <strong>Gabriel Cristóbal Pérez</strong> (Científico Titular del Instituto de Óptica «Daza de Valdés», CSIC).</p>
+                            <p class="text-slate-500 text-sm mb-3">Recorrido desde <em>Micrographia</em> (1665) de Robert Hooke y las observaciones de Van Leeuwenhoek hasta la imagen digital y los microscopios sencillos de bajo coste para enseñanza, investigación y divulgación.</p>
+                            <p class="text-xs font-semibold text-slate-400 mb-2">📍 Biblioteca Pública del Estado (Salón de actos) · Entrada libre (100 asientos)</p>
+                            <a href="https://bpeciudadreal.castillalamancha.es/actividades-y-eventos/charla-del-microscopio-de-hooke-los-microscopios-de-bajo-coste-una-historia" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-purple-600 hover:underline">Ver ficha oficial BPE &rarr;</a>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col md:flex-row gap-6">
+                        <div class="md:w-1/4 border-b md:border-b-0 md:border-r border-slate-100 pb-4 md:pb-0 md:pr-4 flex flex-col justify-center">
+                            <span class="text-sm font-bold text-green-600 uppercase tracking-wider">Sábado 7 Nov</span>
+                            <span class="text-xl font-light text-slate-800">11:00 – 11:30 h</span>
+                            <span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded inline-block mt-2 w-max">Ciudad Real</span>
+                        </div>
+                        <div class="md:w-3/4">
+                            <h4 class="text-xl font-bold text-slate-900 mb-2">"Un universo en una gota de agua microscópica. Descubre la vida invisible y lo que nos cuentan sus diminutos habitantes"</h4>
+                            <p class="text-slate-600 text-sm mb-2">Ponente: <strong>Antonio Guillén Oterino</strong> (Doctor en Biología, impulsor de Proyecto Agua y Premio Nacional de Fotografía Científica).</p>
+                            <p class="text-slate-500 text-sm mb-3">Introducción visual al microscopio óptico con fotografías y vídeos de Proyecto Agua para conocer algas, diatomeas, protozoos e invertebrados, y entender cómo revelan el estado de los ecosistemas acuáticos.</p>
+                            <p class="text-xs font-semibold text-slate-400 mb-2">📍 Biblioteca Pública del Estado (Salón de actos) · Entrada libre (100 asientos)</p>
+                            <a href="https://bpeciudadreal.castillalamancha.es/actividades-y-eventos/charla-un-universo-en-una-gota-de-agua-microscopica-descubre-la-vida" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-purple-600 hover:underline">Ver ficha oficial BPE &rarr;</a>                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col md:flex-row gap-6">
+                        <div class="md:w-1/4 border-b md:border-b-0 md:border-r border-slate-100 pb-4 md:pb-0 md:pr-4 flex flex-col justify-center">
+                            <span class="text-sm font-bold text-indigo-600 uppercase tracking-wider">Sábado 28 Nov</span>
+                            <span class="text-xl font-light text-slate-800">10:00 – 10:45 h</span>
+                            <span class="text-xs bg-indigo-100 text-indigo-700 px-2 py-1 rounded inline-block mt-2 w-max">Ciudad Real</span>
+                        </div>
+                        <div class="md:w-3/4">
+                            <h4 class="text-xl font-bold text-slate-900 mb-2">"Más allá de lo visible: explorando la miopía con nuevas técnicas de microscopía"</h4>
+                            <p class="text-slate-600 text-sm mb-2">Ponente: <strong>María Viñas Peña</strong> (Científica Titular del Instituto de Óptica «Daza de Valdés», CSIC; líder del proyecto europeo MYOMICRO).</p>
+                            <p class="text-slate-500 text-sm mb-3">Descubre cómo la microscopía avanzada, la óptica adaptativa y la inteligencia artificial permiten estudiar las fibras de colágeno de la esclera del ojo para comprender la progresión de la miopía y buscar estrategias para frenarla.</p>
+                            <p class="text-xs font-semibold text-slate-400 mb-2">📍 Biblioteca Pública del Estado (Salón de actos) · Entrada libre (100 asientos)</p>
+                            <a href="https://bpeciudadreal.castillalamancha.es/actividades-y-eventos/charla-mas-alla-de-lo-visible-explorando-la-miopia-con-nuevas-tecnicas-de" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-purple-600 hover:underline">Ver ficha oficial BPE &rarr;</a>                        </div>
+                    </div>
+                </div>
+
+                <!-- ========== SUBSECCIÓN 2: TALLERES ========== -->
+                <div id="panel-talleres" class="activity-panel hidden-section space-y-6 fade-in">
+                    <!-- Ciudad Real: 7 Nov -->
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col md:flex-row gap-6">
+                        <div class="md:w-1/4 border-b md:border-b-0 md:border-r border-slate-100 pb-4 md:pb-0 md:pr-4 flex flex-col justify-center">
+                            <span class="text-sm font-bold text-teal-600 uppercase tracking-wider">Sábado 7 Nov</span>
+                            <span class="text-xl font-light text-slate-800">11:30 – 13:00 h</span>
+                            <span class="text-xs bg-teal-100 text-teal-700 px-2 py-1 rounded inline-block mt-2 w-max">Ciudad Real · Familiar (+8)</span>
+                        </div>
+                        <div class="md:w-3/4">
+                            <h4 class="text-xl font-bold text-slate-900 mb-2">"Exploradores de una gota de agua a través del microscopio"</h4>
+                            <p class="text-slate-600 text-sm mb-2">Imparte: <strong>Antonio Guillén Oterino</strong> (Proyecto Agua).</p>
+                            <p class="text-slate-500 text-sm mb-3">Laboratorio práctico de iniciación al microscopio óptico: preparación de muestras de agua con pipetas y portaobjetos, observación directa de microorganismos vivos y proyección de imágenes en directo.</p>
+                            <p class="text-xs font-semibold text-slate-400 mb-2">📍 Biblioteca Pública del Estado (Sala de actividades infantil) · 10 plazas (vinculado a la charla de las 11:00 h)</p>
+                            <a href="https://bpeciudadreal.castillalamancha.es/actividades-y-eventos/taller-exploradores-de-una-gota-de-agua-traves-del-microscopio-impartido-por" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-purple-600 hover:underline">Ver ficha oficial BPE &rarr;</a>                        </div>
+                    </div>
+
+                    <!-- Madrid: 16 y 17 Nov (Primaria) -->
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col md:flex-row gap-6">
+                        <div class="md:w-1/4 border-b md:border-b-0 md:border-r border-slate-100 pb-4 md:pb-0 md:pr-4 flex flex-col justify-center">
+                            <span class="text-sm font-bold text-amber-600 uppercase tracking-wider">16 y 17 Nov</span>
+                            <span class="text-base font-light text-slate-800">16 Nov: 16:00–18:00 h<br>17 Nov: 12:00–14:00 h</span>
+                            <span class="text-xs bg-amber-100 text-amber-800 px-2 py-1 rounded inline-block mt-2 w-max">Madrid · Primaria</span>
+                        </div>
+                        <div class="md:w-3/4">
+                            <h4 class="text-xl font-bold text-slate-900 mb-2">"Detectives de lo invisible: del ojo al píxel"</h4>
+                            <p class="text-slate-600 text-sm mb-2">Imparten: <strong>Mª Gloria Bueno</strong> (VISILAB-UCLM), <strong>Juan Daniel Muñoz</strong> (VISILAB-UCLM), <strong>Gabriel Cristóbal</strong> y <strong>María Viñas Peña</strong> (IO-CSIC).</p>
+                            <p class="text-slate-500 text-sm mb-3">Enmarcado en la Semana de la Ciencia del CSIC. Los estudiantes construyen su propio microscopio (incluyendo sistemas modulares OpenUC2), ponen a prueba su vista con ilusiones ópticas y compiten en el reto <em>Detectives de Imágenes</em> comparando ojo humano, ordenador e IA.</p>
+                            <p class="text-xs font-semibold text-slate-400 mb-2">📍 Instituto de Óptica «Daza de Valdés» (CSIC), C/ Serrano, 121, Madrid · Aforo: 25 plazas</p>
+                            <a href="https://www.semanadelaciencia.csic.es/actividad/detectives-de-lo-invisible-del-ojo-al-pixel" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-purple-600 hover:underline">Ver ficha oficial CSIC &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- Madrid: 17 Nov (ESO/Bachillerato/FP) -->
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col md:flex-row gap-6">
+                        <div class="md:w-1/4 border-b md:border-b-0 md:border-r border-slate-100 pb-4 md:pb-0 md:pr-4 flex flex-col justify-center">
+                            <span class="text-sm font-bold text-amber-600 uppercase tracking-wider">Martes 17 Nov</span>
+                            <span class="text-xl font-light text-slate-800">09:30 – 11:30 h</span>
+                            <span class="text-xs bg-amber-100 text-amber-800 px-2 py-1 rounded inline-block mt-2 w-max">Madrid · ESO / Bach / FP</span>
+                        </div>
+                        <div class="md:w-3/4">
+                            <h4 class="text-xl font-bold text-slate-900 mb-2">"Enseña a un ordenador a mirar por el microscopio: del píxel a la IA"</h4>
+                            <p class="text-slate-600 text-sm mb-2">Imparten: <strong>Mª Gloria Bueno</strong> (VISILAB-UCLM), <strong>Juan Daniel Muñoz</strong> (VISILAB-UCLM), <strong>Gabriel Cristóbal</strong> y <strong>María Viñas Peña</strong> (IO-CSIC).</p>
+                            <p class="text-slate-500 text-sm mb-3">Actividad de la Semana de la Ciencia del CSIC centrada en el recorrido de la luz y las lentes, percepción visual, análisis digital de imágenes microscópicas y entrenamiento de IA para reconocer patrones, comparando fortalezas y límites de cada enfoque.</p>
+                            <p class="text-xs font-semibold text-slate-400 mb-2">📍 Instituto de Óptica «Daza de Valdés» (CSIC), C/ Serrano, 121, Madrid · Aforo: 40 plazas</p>
+                            <a href="https://www.semanadelaciencia.csic.es/actividad/ensena-un-ordenador-mirar-por-el-microscopio-del-pixel-la-ia" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-purple-600 hover:underline">Ver ficha oficial CSIC &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- Ciudad Real: 28 Nov -->
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col md:flex-row gap-6">
+                        <div class="md:w-1/4 border-b md:border-b-0 md:border-r border-slate-100 pb-4 md:pb-0 md:pr-4 flex flex-col justify-center">
+                            <span class="text-sm font-bold text-blue-600 uppercase tracking-wider">Sábado 28 Nov</span>
+                            <span class="text-xl font-light text-slate-800">11:00 – 12:30 h</span>
+                            <span class="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded inline-block mt-2 w-max">Ciudad Real · Infantil (8–12)</span>
+                        </div>
+                        <div class="md:w-3/4">
+                            <h4 class="text-xl font-bold text-slate-900 mb-2">"Detectives de lo invisible: de la hoja al píxel con la IA"</h4>
+                            <p class="text-slate-600 text-sm mb-2">Imparte: <strong>Mª Gloria Bueno</strong> (Catedrática ETSII-UCLM, responsable de VISILAB e IP de MICROLIVE).</p>
+                            <p class="text-slate-500 text-sm mb-3">Los participantes montarán su propio microscopio de bajo coste, prepararán muestras de hojas para buscar estomas y compararán sus observaciones con la microscopía digital y la IA (<em>edge computing</em>) en un reto visual.</p>
+                            <p class="text-xs font-semibold text-slate-400 mb-2">📍 Biblioteca Pública del Estado (Sala de actividades infantil) · 10 plazas (inscripción del 3 al 14 de nov)</p>
+                            <a href="https://bpeciudadreal.castillalamancha.es/actividades-y-eventos/taller-detectives-de-lo-invisible-de-la-hoja-al-pixel-con-la-ia-impartido-por" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-purple-600 hover:underline">Ver ficha oficial BPE &rarr;</a>                        </div>
+                    </div>
+                </div>
+
+                <!-- ========== SUBSECCIÓN 3: VISITAS ESCOLARES ETSII ========== -->
+                <div id="panel-visitas" class="activity-panel hidden-section space-y-6 fade-in">
+                    <!-- Explicación del formato -->
+                    <div class="bg-slate-800 text-white rounded-xl p-6 shadow-lg">
+                        <h4 class="text-xl font-bold mb-2">Recorridos guiados y talleres prácticos en la ETSII</h4>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Las visitas concertadas con institutos en la <strong>ETS de Ingeniería Industrial (Ciudad Real)</strong> se dividen en dos partes: un primer recorrido por la exposición apoyado con audioguías, seguido de una zona práctica. En ella, el alumnado maneja microscopios manuales y digitales/electrónicos de distinta complejidad, explora ilusiones ópticas y prueba modelos de Inteligencia Artificial en tiempo real (como la detección de estomas vegetales o la lectura OCR de pequeños caracteres en componentes industriales).
+                        </p>
+                    </div>
+
+                    <!-- Día 1 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col md:flex-row gap-6">
+                        <div class="md:w-1/4 border-b md:border-b-0 md:border-r border-slate-100 pb-4 md:pb-0 md:pr-4 flex flex-col justify-center">
+                            <span class="text-sm font-bold text-purple-600 uppercase tracking-wider">Jueves 12 Nov</span>
+                            <span class="text-lg font-light text-slate-800">Duración: 1 h</span>
+                            <span class="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded inline-block mt-2 w-max">22 alumnos · 4º ESO</span>
+                        </div>
+                        <div class="md:w-3/4">
+                            <h4 class="text-xl font-bold text-slate-900 mb-2">Colegio Hermano Gárate (Salesianos Ciudad Real)</h4>
+                            <p class="text-slate-500 text-sm mb-2">Primera jornada de visitas concertadas: recorrido con audioguías por la muestra y prácticas en directo con microscopios e IA aplicada a detección de estomas y caracteres.</p>
+                            <p class="text-xs font-semibold text-slate-400">📍 ETS de Ingeniería Industrial (UCLM), Ciudad Real</p>
+                        </div>
+                    </div>
+
+                    <!-- Día 2 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col md:flex-row gap-6">
+                        <div class="md:w-1/4 border-b md:border-b-0 md:border-r border-slate-100 pb-4 md:pb-0 md:pr-4 flex flex-col justify-center">
+                            <span class="text-sm font-bold text-purple-600 uppercase tracking-wider">Viernes 13 Nov</span>
+                            <span class="text-lg font-light text-slate-800">Duración: 2 h</span>
+                            <span class="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded inline-block mt-2 w-max">50 alumnos · 4º ESO</span>
+                        </div>
+                        <div class="md:w-3/4">
+                            <h4 class="text-xl font-bold text-slate-900 mb-2">IES Santa María de Alarcos e IES Atenea</h4>
+                            <p class="text-slate-500 text-sm mb-2">Jornada doble con dos centros de Ciudad Real: exploración de la exposición mediante audioguía y demostraciones interactivas con microscopios ópticos, electrónicos y software de IA.</p>
+                            <p class="text-xs font-semibold text-slate-400">📍 ETS de Ingeniería Industrial (UCLM), Ciudad Real</p>
+                        </div>
+                    </div>
+
+                    <!-- Día 3 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col md:flex-row gap-6">
+                        <div class="md:w-1/4 border-b md:border-b-0 md:border-r border-slate-100 pb-4 md:pb-0 md:pr-4 flex flex-col justify-center">
+                            <span class="text-sm font-bold text-purple-600 uppercase tracking-wider">Lunes 23 Nov</span>
+                            <span class="text-lg font-light text-slate-800">Duración: 1 h</span>
+                            <span class="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded inline-block mt-2 w-max">9 alumnos · 3º ESO</span>
+                        </div>
+                        <div class="md:w-3/4">
+                            <h4 class="text-xl font-bold text-slate-900 mb-2">IES Santa María de Alarcos</h4>
+                            <p class="text-slate-500 text-sm mb-2">Tercera jornada de visitas concertadas: recorrido con audioguías por la muestra y prácticas en directo con microscopios e IA aplicada a detección de estomas y caracteres.</p>
+                            <p class="text-xs font-semibold text-slate-400">📍 ETS de Ingeniería Industrial (UCLM), Ciudad Real</p>
+                        </div>
+                    </div>
+
+                    <!-- Día 4 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col md:flex-row gap-6">
+                        <div class="md:w-1/4 border-b md:border-b-0 md:border-r border-slate-100 pb-4 md:pb-0 md:pr-4 flex flex-col justify-center">
+                            <span class="text-sm font-bold text-purple-600 uppercase tracking-wider">Martes 24 Nov</span>
+                            <span class="text-lg font-light text-slate-800">Duración: 2 h</span>
+                            <span class="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded inline-block mt-2 w-max">50 alumnos · 3º ESO</span>
+                        </div>
+                        <div class="md:w-3/4">
+                            <h4 class="text-xl font-bold text-slate-900 mb-2">IES Marmaria (Membrilla)</h4>
+                            <p class="text-slate-500 text-sm mb-2">Última jornada de visitas concertadas: recorrido por la exposición, prácticas con microscopios e IA y taller de montaje de microscopios modulares OpenUC2.</p>
+                            <p class="text-xs font-semibold text-slate-400">📍 ETS de Ingeniería Industrial (UCLM), Ciudad Real</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========== SUBSECCIÓN 4: VER TODO (CRONOLÓGICO) ========== -->
+                <div id="panel-todas" class="activity-panel hidden-section space-y-12 fade-in">
+                    
+                    <!-- BLOQUE 1: CHARLAS Y TALLERES -->
+                    <div>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-8">Charlas y talleres</h3>
+                        
+                        <div class="space-y-10">
+                            <!-- 7 de Noviembre -->
+                            <div class="grid md:grid-cols-4 gap-6 items-start">
+                                <div class="md:col-span-1 border-t-2 border-slate-300 pt-3">
+                                    <span class="block text-base font-bold text-slate-800">7 de Noviembre</span>
+                                    <span class="text-xs text-slate-500 uppercase tracking-wider">Sábado · Ciudad Real</span>
+                                </div>
+                                <div class="md:col-span-3 space-y-4">
+                                    <!-- Charla 1 -->
+                                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+                                        <div class="flex flex-wrap items-center gap-2 mb-2">
+                                            <span class="text-xs font-bold bg-purple-100 text-purple-700 px-2.5 py-0.5 rounded-full">Charla</span>
+                                            <span class="text-xs font-semibold text-slate-500">10:00 – 10:40 h</span>
+                                        </div>
+                                        <h4 class="text-lg font-bold text-slate-900 mb-1">"Del microscopio de Hooke a los microscopios de bajo coste: una historia de descubrimientos"</h4>
+                                        <p class="text-slate-600 text-sm mb-2"><strong>Gabriel Cristóbal Pérez</strong> (IO-CSIC) · 📍 Biblioteca Pública del Estado (Salón de actos)</p>
+                                        <a href="https://bpeciudadreal.castillalamancha.es/actividades-y-eventos/charla-del-microscopio-de-hooke-los-microscopios-de-bajo-coste-una-historia" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-purple-600 hover:underline">Ver ficha oficial BPE &rarr;</a>
+                                    </div>
+                                    <!-- Charla 2 -->
+                                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+                                        <div class="flex flex-wrap items-center gap-2 mb-2">
+                                            <span class="text-xs font-bold bg-green-100 text-green-700 px-2.5 py-0.5 rounded-full">Charla</span>
+                                            <span class="text-xs font-semibold text-slate-500">11:00 – 11:30 h</span>
+                                        </div>
+                                        <h4 class="text-lg font-bold text-slate-900 mb-1">"Un universo en una gota de agua microscópica. Descubre la vida invisible y lo que nos cuentan sus diminutos habitantes"</h4>
+                                        <p class="text-slate-600 text-sm mb-2"><strong>Antonio Guillén Oterino</strong> (Proyecto Agua) · 📍 Biblioteca Pública del Estado (Salón de actos)</p>
+                                        <a href="https://bpeciudadreal.castillalamancha.es/actividades-y-eventos/charla-un-universo-en-una-gota-de-agua-microscopica-descubre-la-vida" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-purple-600 hover:underline">Ver ficha oficial BPE &rarr;</a>
+                                    </div>
+                                    <!-- Taller 1 -->
+                                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+                                        <div class="flex flex-wrap items-center gap-2 mb-2">
+                                            <span class="text-xs font-bold bg-teal-100 text-teal-700 px-2.5 py-0.5 rounded-full">Taller familiar (+8)</span>
+                                            <span class="text-xs font-semibold text-slate-500">11:30 – 13:00 h</span>
+                                        </div>
+                                        <h4 class="text-lg font-bold text-slate-900 mb-1">"Exploradores de una gota de agua a través del microscopio"</h4>
+                                        <p class="text-slate-600 text-sm mb-2"><strong>Antonio Guillén Oterino</strong> (Proyecto Agua) · 📍 Biblioteca Pública (Sala de actividades infantil)</p>
+                                        <a href="https://bpeciudadreal.castillalamancha.es/actividades-y-eventos/taller-exploradores-de-una-gota-de-agua-traves-del-microscopio-impartido-por" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-purple-600 hover:underline">Ver ficha oficial BPE &rarr;</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 16 y 17 de Noviembre -->
+                            <div class="grid md:grid-cols-4 gap-6 items-start">
+                                <div class="md:col-span-1 border-t-2 border-slate-300 pt-3">
+                                    <span class="block text-base font-bold text-slate-800">16 y 17 de Noviembre</span>
+                                    <span class="text-xs text-slate-500 uppercase tracking-wider">Lunes y Martes · Madrid</span>
+                                </div>
+                                <div class="md:col-span-3 space-y-4">
+                                    <!-- Taller Madrid 1 -->
+                                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+                                        <div class="flex flex-wrap items-center gap-2 mb-2">
+                                            <span class="text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">Taller Primaria</span>
+                                            <span class="text-xs font-semibold text-slate-500">16 Nov (16:00–18:00 h) y 17 Nov (12:00–14:00 h)</span>
+                                        </div>
+                                        <h4 class="text-lg font-bold text-slate-900 mb-1">"Detectives de lo invisible: del ojo al píxel"</h4>
+                                        <p class="text-slate-600 text-sm mb-2"><strong>Mª Gloria Bueno</strong> (VISILAB-UCLM), <strong>Juan Daniel Muñoz</strong> (VISILAB-UCLM), <strong>Gabriel Cristóbal</strong> y <strong>María Viñas</strong> (IO-CSIC) · 📍 Instituto de Óptica (CSIC), Madrid</p>
+                                        <a href="https://www.semanadelaciencia.csic.es/actividad/detectives-de-lo-invisible-del-ojo-al-pixel" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-purple-600 hover:underline">Ver ficha oficial CSIC &rarr;</a>
+                                    </div>
+                                    <!-- Taller Madrid 2 -->
+                                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+                                        <div class="flex flex-wrap items-center gap-2 mb-2">
+                                            <span class="text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">Taller ESO / Bach / FP</span>
+                                            <span class="text-xs font-semibold text-slate-500">17 Nov (09:30 – 11:30 h)</span>
+                                        </div>
+                                        <h4 class="text-lg font-bold text-slate-900 mb-1">"Enseña a un ordenador a mirar por el microscopio: del píxel a la IA"</h4>
+                                        <p class="text-slate-600 text-sm mb-2"><strong>Mª Gloria Bueno</strong> (VISILAB-UCLM), <strong>Juan Daniel Muñoz</strong> (VISILAB-UCLM), <strong>Gabriel Cristóbal</strong> y <strong>María Viñas</strong> (IO-CSIC) · 📍 Instituto de Óptica (CSIC), Madrid</p>
+                                        <a href="https://www.semanadelaciencia.csic.es/actividad/ensena-un-ordenador-mirar-por-el-microscopio-del-pixel-la-ia" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-purple-600 hover:underline">Ver ficha oficial CSIC &rarr;</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 28 de Noviembre -->
+                            <div class="grid md:grid-cols-4 gap-6 items-start">
+                                <div class="md:col-span-1 border-t-2 border-slate-300 pt-3">
+                                    <span class="block text-base font-bold text-slate-800">28 de Noviembre</span>
+                                    <span class="text-xs text-slate-500 uppercase tracking-wider">Sábado · Ciudad Real</span>
+                                </div>
+                                <div class="md:col-span-3 space-y-4">
+                                    <!-- Charla 3 -->
+                                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+                                        <div class="flex flex-wrap items-center gap-2 mb-2">
+                                            <span class="text-xs font-bold bg-indigo-100 text-indigo-700 px-2.5 py-0.5 rounded-full">Charla</span>
+                                            <span class="text-xs font-semibold text-slate-500">10:00 – 10:45 h</span>
+                                        </div>
+                                        <h4 class="text-lg font-bold text-slate-900 mb-1">"Más allá de lo visible: explorando la miopía con nuevas técnicas de microscopía"</h4>
+                                        <p class="text-slate-600 text-sm mb-2"><strong>María Viñas Peña</strong> (IO-CSIC) · 📍 Biblioteca Pública del Estado (Salón de actos)</p>
+                                        <a href="https://bpeciudadreal.castillalamancha.es/actividades-y-eventos/charla-mas-alla-de-lo-visible-explorando-la-miopia-con-nuevas-tecnicas-de" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-purple-600 hover:underline">Ver ficha oficial BPE &rarr;</a>
+                                    </div>
+                                    <!-- Taller 2 -->
+                                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+                                        <div class="flex flex-wrap items-center gap-2 mb-2">
+                                            <span class="text-xs font-bold bg-blue-100 text-blue-700 px-2.5 py-0.5 rounded-full">Taller infantil (8–12)</span>
+                                            <span class="text-xs font-semibold text-slate-500">11:00 – 12:30 h</span>
+                                        </div>
+                                        <h4 class="text-lg font-bold text-slate-900 mb-1">"Detectives de lo invisible: de la hoja al píxel con la IA"</h4>
+                                        <p class="text-slate-600 text-sm mb-2"><strong>Mª Gloria Bueno</strong> (VISILAB-UCLM) · 📍 Biblioteca Pública (Sala de actividades infantil)</p>
+                                        <a href="https://bpeciudadreal.castillalamancha.es/actividades-y-eventos/taller-detectives-de-lo-invisible-de-la-hoja-al-pixel-con-la-ia-impartido-por" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-purple-600 hover:underline">Ver ficha oficial BPE &rarr;</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BLOQUE 2: VISITAS ETSII -->
+                    <div class="pt-6">
+                        <div class="bg-slate-800 text-white rounded-xl p-6 shadow-md mb-10 text-center">
+                            <h3 class="text-xl font-bold tracking-wide uppercase">Visitas Escolares ETSII Ciudad Real</h3>
+                            <p class="text-slate-300 text-sm mt-2 max-w-2xl mx-auto">Recorridos guiados con audioguía y prácticas en laboratorio con microscopios e IA en la ETS de Ingeniería Industrial (Ciudad Real).</p>
+                        </div>
+
+                        <div class="space-y-10">
+                            <!-- 12 de Noviembre -->
+                            <div class="grid md:grid-cols-4 gap-6 items-start">
+                                <div class="md:col-span-1 border-t-2 border-slate-300 pt-3">
+                                    <span class="block text-base font-bold text-slate-800">12 de Noviembre</span>
+                                    <span class="text-xs text-slate-500 uppercase tracking-wider">Jueves · 1 h</span>
+                                </div>
+                                <div class="md:col-span-3 space-y-4">
+                                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+                                        <span class="text-xs font-bold bg-purple-100 text-purple-700 px-2.5 py-0.5 rounded-full inline-block mb-2">22 alumnos · 4º ESO</span>
+                                        <h4 class="text-lg font-bold text-slate-900 mb-1">Colegio Hermano Gárate (Salesianos Ciudad Real)</h4>
+                                        <p class="text-slate-500 text-sm">Recorrido con audioguías por la exposición y prácticas en directo con microscopios e IA aplicada a detección de estomas y caracteres.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 13 de Noviembre -->
+                            <div class="grid md:grid-cols-4 gap-6 items-start">
+                                <div class="md:col-span-1 border-t-2 border-slate-300 pt-3">
+                                    <span class="block text-base font-bold text-slate-800">13 de Noviembre</span>
+                                    <span class="text-xs text-slate-500 uppercase tracking-wider">Viernes · 2 h</span>
+                                </div>
+                                <div class="md:col-span-3 space-y-4">
+                                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+                                        <span class="text-xs font-bold bg-purple-100 text-purple-700 px-2.5 py-0.5 rounded-full inline-block mb-2">50 alumnos · 4º ESO</span>
+                                        <h4 class="text-lg font-bold text-slate-900 mb-1">IES Santa María de Alarcos e IES Atenea</h4>
+                                        <p class="text-slate-500 text-sm">Jornada doble con exploración de la exposición mediante audioguía y demostraciones interactivas con microscopios ópticos, electrónicos y software de IA.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        
+                            <!-- 23 de Noviembre -->
+                            <div class="grid md:grid-cols-4 gap-6 items-start">
+                                <div class="md:col-span-1 border-t-2 border-slate-300 pt-3">
+                                    <span class="block text-base font-bold text-slate-800">23 de Noviembre</span>
+                                    <span class="text-xs text-slate-500 uppercase tracking-wider">Lunes · 1 h</span>
+                                </div>
+                                <div class="md:col-span-3 space-y-4">
+                                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+                                        <span class="text-xs font-bold bg-purple-100 text-purple-700 px-2.5 py-0.5 rounded-full inline-block mb-2">9 alumnos · 3º ESO</span>
+                                        <h4 class="text-lg font-bold text-slate-900 mb-1">IES Santa María de Alarcos</h4>
+                                        <p class="text-slate-500 text-sm">Recorrido con audioguías por la exposición y prácticas en directo con microscopios e IA aplicada a detección de estomas y caracteres.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 24 de Noviembre -->
+                            <div class="grid md:grid-cols-4 gap-6 items-start">
+                                <div class="md:col-span-1 border-t-2 border-slate-300 pt-3">
+                                    <span class="block text-base font-bold text-slate-800">24 de Noviembre</span>
+                                    <span class="text-xs text-slate-500 uppercase tracking-wider">Martes · 2 h</span>
+                                </div>
+                                <div class="md:col-span-3 space-y-4">
+                                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+                                        <span class="text-xs font-bold bg-purple-100 text-purple-700 px-2.5 py-0.5 rounded-full inline-block mb-2">50 alumnos · 3º ESO</span>
+                                        <h4 class="text-lg font-bold text-slate-900 mb-1">IES Marmaria (Membrilla)</h4>
+                                        <p class="text-slate-500 text-sm">Recorrido por la exposición, prácticas con microscopios e IA y taller de montaje de microscopios modulares OpenUC2.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== PÁGINA 4: MEDIOS ==================== -->
+        <section id="medios" class="page-section hidden-section fade-in bg-slate-50">
+            <!-- Cabecera con imagen difuminada -->
+            <div class="relative bg-slate-900 text-white overflow-hidden">
+                <div class="absolute inset-0">
+                    <img src="img/fondo_medios.jpeg" class="w-full h-full object-cover opacity-50 blur-[2px] scale-105" alt="Prensa y medios">
+                    <div class="absolute inset-0 bg-gradient-to-b from-slate-900/60 to-slate-900/90"></div>
+                </div>
+                <div class="relative max-w-7xl mx-auto px-4 py-16 sm:px-6 lg:px-8 text-center">
+                    <h2 class="text-sm font-bold text-purple-400 uppercase tracking-widest mb-2">Dossier de Prensa</h2>
+                    <h3 class="text-4xl font-extrabold text-white">Impacto y Difusión en Medios</h3>
+                    <p class="text-slate-300 mt-4 max-w-2xl mx-auto">Recopilación de noticias en prensa regional, portales institucionales, agendas culturales, plataformas de ocio y redes sociales en torno a MICROLIVE.</p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 py-14 sm:px-6 lg:px-8">
+
+                <!-- Resumen de impacto -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 mb-12">
+                    <div class="bg-white rounded-xl p-5 border border-slate-200 text-center shadow-sm">
+                        <span class="block text-3xl font-extrabold text-blue-600">5</span>
+                        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider mt-1 block">Prensa regional</span>
+                    </div>
+                    <div class="bg-white rounded-xl p-5 border border-slate-200 text-center shadow-sm">
+                        <span class="block text-3xl font-extrabold text-purple-600">5</span>
+                        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider mt-1 block">UCLM y CSIC</span>
+                    </div>
+                    <div class="bg-white rounded-xl p-5 border border-slate-200 text-center shadow-sm">
+                        <span class="block text-3xl font-extrabold text-orange-600">5</span>
+                        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider mt-1 block">Agendas oficiales</span>
+                    </div>
+                    <div class="bg-white rounded-xl p-5 border border-slate-200 text-center shadow-sm">
+                        <span class="block text-3xl font-extrabold text-pink-600">10</span>
+                        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider mt-1 block">Redes sociales</span>
+                    </div>
+                    <div class="col-span-2 sm:col-span-1 bg-white rounded-xl p-5 border border-slate-200 text-center shadow-sm">
+                        <span class="block text-3xl font-extrabold text-emerald-600">9</span>
+                        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider mt-1 block">Portales de ocio</span>
+                    </div>
+                </div>
+
+                <!-- Fila 1: Los tres bloques de 5 entradas -->
+                <div class="grid lg:grid-cols-3 gap-6 mb-8">
+                    
+                    <!-- 1. Prensa y Medios de Comunicación -->
+                    <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 hover:shadow-md transition-shadow">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path></svg>
+                            </div>
+                            <h4 class="text-xl font-bold text-slate-900">Prensa y Medios de Comunicación</h4>
+                        </div>
+                        <ul class="space-y-4 text-sm text-slate-600">
+                            <li>
+                                <a href="https://www.europapress.es/castilla-lamancha/noticia-tres-exposiciones-uclm-ciudad-real-invitan-descubrir-universo-pequeno-ciencia-arte-20261106144645.html" target="_blank" rel="noopener noreferrer" class="group block">
+                                    <span class="font-bold text-slate-900 group-hover:text-blue-600 transition">Europa Press &nearr;</span>
+                                    <p class="text-slate-500 mt-0.5">Destacó la invitación al público a descubrir el universo de lo pequeño desde la ciencia y el arte.</p>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.lanzadigital.com/provincia/ciudad-real/la-belleza-de-lo-pequenisimo-en-una-superlativa-triple-exposicion/" target="_blank" rel="noopener noreferrer" class="group block">
+                                    <span class="font-bold text-slate-900 group-hover:text-blue-600 transition">Lanza Digital &nearr;</span>
+                                    <p class="text-slate-500 mt-0.5">Artículo titulado <em>"La belleza de lo pequeñísimo en una superlativa triple exposición"</em>.</p>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.latribunadeciudadreal.es/noticia/z4a2969fb-0642-44a4-9ad4a9e8f4161cbe/202611/tres-exposiciones-de-la-uclm-muestran-el-mundo-microscopico" target="_blank" rel="noopener noreferrer" class="group block">
+                                    <span class="font-bold text-slate-900 group-hover:text-blue-600 transition">La Tribuna de Ciudad Real &nearr;</span>
+                                    <p class="text-slate-500 mt-0.5">Cobertura de la inauguración: <em>"Tres exposiciones de la UCLM muestran el mundo microscópico"</em>.</p>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.miciudadreal.es/2026/11/06/tres-exposiciones-de-la-uclm-en-ciudad-real-invitan-a-descubrir-el-universo-de-lo-pequeno-desde-la-ciencia-y-el-arte/" target="_blank" rel="noopener noreferrer" class="group block">
+                                    <span class="font-bold text-slate-900 group-hover:text-blue-600 transition">Mi Ciudad Real &nearr;</span>
+                                    <p class="text-slate-500 mt-0.5">Difusión del recorrido por las tres sedes de Ciudad Real.</p>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://lavozdetomelloso.com/76372/tres_exposiciones_uclm_ciudad_real_invitan_publico_descubrir_universo_pequeno_traves_ciencia_arte" target="_blank" rel="noopener noreferrer" class="group block">
+                                    <span class="font-bold text-slate-900 group-hover:text-blue-600 transition">La Voz de Tomelloso &nearr;</span>
+                                    <p class="text-slate-500 mt-0.5">Noticia sobre la apertura de las muestras científicas y artísticas de la UCLM.</p>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- 2. Difusión Institucional y Académica -->
+                    <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 hover:shadow-md transition-shadow">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"></path></svg>
+                            </div>
+                            <h4 class="text-xl font-bold text-slate-900">Difusión Institucional (UCLM y CSIC)</h4>
+                        </div>
+                        <ul class="space-y-4 text-sm text-slate-600">
+                            <li>
+                                <a href="https://www.uclm.es/noticias/noticias2026/noviembre/ciudad-real/exposiciones_proyecto_microlive" target="_blank" rel="noopener noreferrer" class="group block">
+                                    <span class="font-bold text-slate-900 group-hover:text-purple-600 transition">Portal de Noticias UCLM &nearr;</span>
+                                    <p class="text-slate-500 mt-0.5">Nota de prensa oficial sobre la inauguración de las tres exposiciones paralelas.</p>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.uclm.es/misiones/culturadeporte/cultura/actividades/exposiciones/exposiciones/exposiciones-actuales/microlive" target="_blank" rel="noopener noreferrer" class="group block">
+                                    <span class="font-bold text-slate-900 group-hover:text-purple-600 transition">Cultura UCLM (Exposiciones Actuales) &nearr;</span>
+                                    <p class="text-slate-500 mt-0.5">Espacio permanente dedicado a MICROLIVE en la web cultural universitaria.</p>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://eventos.uclm.es/agenda/show_event/161285/exploradores-de-una-gota-de-agua-a-traves-del-microscopio.html" target="_blank" rel="noopener noreferrer" class="group block">
+                                    <span class="font-bold text-slate-900 group-hover:text-purple-600 transition">Agenda de Eventos UCLM &nearr;</span>
+                                    <p class="text-slate-500 mt-0.5">Ficha del taller <em>"Exploradores de una gota de agua a través del microscopio"</em>.</p>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.semanadelaciencia.csic.es/actividad/detectives-de-lo-invisible-del-ojo-al-pixel" target="_blank" rel="noopener noreferrer" class="group block">
+                                    <span class="font-bold text-slate-900 group-hover:text-purple-600 transition">Semana de la Ciencia CSIC (Primaria) &nearr;</span>
+                                    <p class="text-slate-500 mt-0.5">Taller <em>"Detectives de lo invisible: del ojo al píxel"</em>.</p>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.semanadelaciencia.csic.es/actividad/ensena-un-ordenador-mirar-por-el-microscopio-del-pixel-la-ia" target="_blank" rel="noopener noreferrer" class="group block">
+                                    <span class="font-bold text-slate-900 group-hover:text-purple-600 transition">Semana de la Ciencia CSIC (IA) &nearr;</span>
+                                    <p class="text-slate-500 mt-0.5">Taller <em>"Enseña a un ordenador a mirar por el microscopio: del píxel a la IA"</em>.</p>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- 3. Agendas Culturales Oficiales y Bibliotecas -->
+                    <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 hover:shadow-md transition-shadow">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-12 h-12 bg-orange-100 text-orange-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                            </div>
+                            <h4 class="text-xl font-bold text-slate-900">Agendas Oficiales y Bibliotecas</h4>
+                        </div>
+                        <ul class="space-y-4 text-sm text-slate-600">
+                            <li>
+                                <a href="https://bpeciudadreal.castillalamancha.es/actividades-noviembre-2026" target="_blank" rel="noopener noreferrer" class="group block">
+                                    <span class="font-bold text-slate-900 group-hover:text-orange-600 transition">Biblioteca Pública del Estado (Programación) &nearr;</span>
+                                    <p class="text-slate-500 mt-0.5">Inclusión del ciclo completo en las actividades generales de noviembre 2026.</p>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://bpeciudadreal.castillalamancha.es/actividades-y-eventos/taller-detectives-de-lo-invisible-de-la-hoja-al-pixel-con-la-ia-impartido-por" target="_blank" rel="noopener noreferrer" class="group block">
+                                    <span class="font-bold text-slate-900 group-hover:text-orange-600 transition">BPE Ciudad Real · Taller Infantil &nearr;</span>
+                                    <p class="text-slate-500 mt-0.5">Ficha del taller <em>"Detectives de lo invisible: de la hoja al píxel con la IA"</em>.</p>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://agendacultural.castillalamancha.es/charla-del-microscopio-de-hooke-los-microscopios-de-bajo-coste-una-historia-de-descubrimientos" target="_blank" rel="noopener noreferrer" class="group block">
+                                    <span class="font-bold text-slate-900 group-hover:text-orange-600 transition">Agenda Cultural CLM · Charla Gabriel Cristóbal &nearr;</span>
+                                    <p class="text-slate-500 mt-0.5"><em>"Del microscopio de Hooke a los microscopios de bajo coste"</em>.</p>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://agendacultural.castillalamancha.es/charla-un-universo-en-una-gota-de-agua-microscopica-descubre-la-vida-invisible-y-lo-que-nos-cuentan" target="_blank" rel="noopener noreferrer" class="group block">
+                                    <span class="font-bold text-slate-900 group-hover:text-orange-600 transition">Agenda Cultural CLM · Charla Antonio Guillén &nearr;</span>
+                                    <p class="text-slate-500 mt-0.5"><em>"Un universo en una gota de agua microscópica"</em>.</p>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.larioja.org/i-estudios-riojanos/es/agenda" target="_blank" rel="noopener noreferrer" class="group block">
+                                    <span class="font-bold text-slate-900 group-hover:text-orange-600 transition">Instituto de Estudios Riojanos (IER) &nearr;</span>
+                                    <p class="text-slate-500 mt-0.5">Referencia en la agenda del IER, institución de origen de la muestra.</p>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Filas 2 y 3: Bloques grandes a ancho completo -->
+                <div class="space-y-8">
+
+                    <!-- 4. Impacto en Redes Sociales (10 entradas en 2 columnas de 5) -->
+                    <div class="bg-white p-5 sm:p-8 rounded-2xl border border-slate-200 hover:shadow-md transition-shadow">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-12 h-12 bg-pink-100 text-pink-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"></path></svg>
+                            </div>
+                            <h4 class="text-xl font-bold text-slate-900">Impacto en Redes Sociales</h4>
+                        </div>
+                        <ul class="grid md:grid-cols-2 gap-x-10 gap-y-4 text-sm text-slate-600">
+                            <li>
+                                <a href="https://x.com/UCLMcultura/status/2118761507773354207" target="_blank" rel="noopener noreferrer" class="group block">
+                                    <span class="font-bold text-slate-900 group-hover:text-pink-600 transition">X (Twitter) · @UCLMcultura &nearr;</span>
+                                    <p class="text-slate-500 mt-0.5">Publicación oficial invitando a descubrir la evolución de la microscopía en la Sala ACUA.</p>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.instagram.com/p/DfW3_sXiHfD/" target="_blank" rel="noopener noreferrer" class="group block">
+                                    <span class="font-bold text-slate-900 group-hover:text-pink-600 transition">Instagram · @uclmcultura &nearr;</span>
+                                    <p class="text-slate-500 mt-0.5">Publicación visual destacando la muestra de MICROLIVE en Ciudad Real.</p>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.facebook.com/diario.lanza/posts/la-belleza-de-lo-peque%C3%B1%C3%ADsimo-en-una-superlativa-triple-exposici%C3%B3nla-sala-acua-la/1452505153684600/" target="_blank" rel="noopener noreferrer" class="group block">
+                                    <span class="font-bold text-slate-900 group-hover:text-pink-600 transition">Facebook · Diario Lanza &nearr;</span>
+                                    <p class="text-slate-500 mt-0.5">Difusión en redes del reportaje sobre la triple exposición.</p>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.threads.com/@lanzadigital/post/DfaBx9Ijkjv/la-belleza-de-lo-pequenisimo-en-una-superlativa-triple-exposicion-la-sala-acua/" target="_blank" rel="noopener noreferrer" class="group block">
+                                    <span class="font-bold text-slate-900 group-hover:text-pink-600 transition">Threads · @lanzadigital &nearr;</span>
+                                    <p class="text-slate-500 mt-0.5">Publicación compartiendo la noticia sobre la muestra en ACUA, BPE y ETSII.</p>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.instagram.com/reel/DfhfhtqI7U9/" target="_blank" rel="noopener noreferrer" class="group block">
+                                    <span class="font-bold text-slate-900 group-hover:text-pink-600 transition">Instagram (Reel) · Biblioteca Pública de Ciudad Real &nearr;</span>
+                                    <p class="text-slate-500 mt-0.5">Vídeo divulgativo presentando la llegada de la exposición: <em>"¿Y si lo invisible fuera también extraordinariamente bello?"</em>.</p>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.instagram.com/p/DgGSMMWkT6b/" target="_blank" rel="noopener noreferrer" class="group block">
+                                    <span class="font-bold text-slate-900 group-hover:text-pink-600 transition">Instagram · Proyecto Agua &nearr;</span>
+                                    <p class="text-slate-500 mt-0.5">Publicación de Antonio Guillén compartiendo imágenes y detalles de su participación en MICROLIVE.</p>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://x.com/SalesianosCiuRe/status/2120841531208712459" target="_blank" rel="noopener noreferrer" class="group block">
+                                    <span class="font-bold text-slate-900 group-hover:text-pink-600 transition">X (Twitter) · @SalesianosCiuRe &nearr;</span>
+                                    <p class="text-slate-500 mt-0.5">Crónica de la visita escolar del Colegio Hermano Gárate a la exposición y talleres de la ETSII.</p>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.facebook.com/ingenieriaindustrial.ciudadreal/posts/el-lunes-23-de-noviembre-nos-visitaron-9-estudiantes-del-ies-santa-mar%C3%ADa-de-alar/1622872276310341/" target="_blank" rel="noopener noreferrer" class="group block">
+                                    <span class="font-bold text-slate-900 group-hover:text-pink-600 transition">Facebook · ETSII Ciudad Real &nearr;</span>
+                                    <p class="text-slate-500 mt-0.5">Resumen y seguimiento de las jornadas de visitas de institutos en la Escuela de Ingeniería Industrial.</p>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://x.com/IndustrialesCR/status/2123045327397593546" target="_blank" rel="noopener noreferrer" class="group block">
+                                    <span class="font-bold text-slate-900 group-hover:text-pink-600 transition">X (Twitter) · @IndustrialesCR (Visitas I) &nearr;</span>
+                                    <p class="text-slate-500 mt-0.5">Difusión de las visitas de centros educativos a la muestra y talleres de microscopía e IA.</p>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://x.com/IndustrialesCR/status/2125879862867243229" target="_blank" rel="noopener noreferrer" class="group block">
+                                    <span class="font-bold text-slate-900 group-hover:text-pink-600 transition">X (Twitter) · @IndustrialesCR (Visitas II) &nearr;</span>
+                                    <p class="text-slate-500 mt-0.5">Publicación sobre las nuevas jornadas escolares y prácticas con microscopios en la ETSII.</p>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- 5. Agregadores de Eventos y Plataformas de Ocio (Ancho completo) -->
+                    <div class="bg-white p-5 sm:p-8 rounded-2xl border border-slate-200 hover:shadow-md transition-shadow">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-slate-900">Agregadores de Eventos y Plataformas de Ocio</h4>
+                                <p class="text-xs text-slate-500">Portales de agenda cultural, ocio local y naturaleza que han difundido las exposiciones y charlas</p>
+                            </div>
+                        </div>
+                        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+                            <a href="https://www.planomato.com/es/ciudad-real/p/microlive-la-aventura-de-ver-lo-invisible" target="_blank" rel="noopener noreferrer" class="p-3 bg-white rounded-xl border border-slate-200 hover:border-emerald-400 hover:text-emerald-700 transition flex justify-between items-center">
+                                <span><strong>Planomato</strong> · Ciclo MICROLIVE</span>
+                                <span class="text-slate-400">&nearr;</span>
+                            </a>
+                            <a href="https://www.planomato.com/es/ciudad-real/p/mas-alla-de-lo-visible-miopia-microscopia" target="_blank" rel="noopener noreferrer" class="p-3 bg-white rounded-xl border border-slate-200 hover:border-emerald-400 hover:text-emerald-700 transition flex justify-between items-center">
+                                <span><strong>Planomato</strong> · Charla Miopía</span>
+                                <span class="text-slate-400">&nearr;</span>
+                            </a>
+                            <a href="https://quepasacerca.com/evento/charla-del-microscopio-de-hooke-a-los-microscopios-de-bajo-coste-una-historia-de-descubrimientos-impartida-por-gabriel-cristobal-perez-ciclo-microlive-la-aventura-de-ver/" target="_blank" rel="noopener noreferrer" class="p-3 bg-white rounded-xl border border-slate-200 hover:border-emerald-400 hover:text-emerald-700 transition flex justify-between items-center">
+                                <span><strong>Qué Pasa Cerca</strong> · Charla Hooke</span>
+                                <span class="text-slate-400">&nearr;</span>
+                            </a>
+                            <a href="https://www.queplanazo.es/event/exposicionmicrolive-la-aventura-de-ver-lo-invisible/" target="_blank" rel="noopener noreferrer" class="p-3 bg-white rounded-xl border border-slate-200 hover:border-emerald-400 hover:text-emerald-700 transition flex justify-between items-center">
+                                <span><strong>Qué Planazo</strong> · Exposición general</span>
+                                <span class="text-slate-400">&nearr;</span>
+                            </a>
+                            <a href="https://www.qplann.com/evento/charla-del-microscopio-de-hooke-a-los-microscopios-de-bajo-coste-una-historia-de" target="_blank" rel="noopener noreferrer" class="p-3 bg-white rounded-xl border border-slate-200 hover:border-emerald-400 hover:text-emerald-700 transition flex justify-between items-center">
+                                <span><strong>Qplann</strong> · Charla Hooke</span>
+                                <span class="text-slate-400">&nearr;</span>
+                            </a>
+                            <a href="https://www.agendades.es/eventos/charla-un-universo-en-una-gota-de-agua-microscopica-descubre-la-vida-invisible-y-lo-que-nos-cuentan-sus-diminutos-habitantes-antonio-guillen-oterino-ciclo-microlive-la-aventura-de-ver-lo-invisible-4614b61a" target="_blank" rel="noopener noreferrer" class="p-3 bg-white rounded-xl border border-slate-200 hover:border-emerald-400 hover:text-emerald-700 transition flex justify-between items-center">
+                                <span><strong>Agendades</strong> · Gota de agua</span>
+                                <span class="text-slate-400">&nearr;</span>
+                            </a>
+                            <a href="https://radarhop.com/evento/biblioteca-publica-del-estado-en-ciudad-real-salon-de-actos-hasta-completar-afor-274642" target="_blank" rel="noopener noreferrer" class="p-3 bg-white rounded-xl border border-slate-200 hover:border-emerald-400 hover:text-emerald-700 transition flex justify-between items-center">
+                                <span><strong>Radarhop</strong> · BPE Ciudad Real</span>
+                                <span class="text-slate-400">&nearr;</span>
+                            </a>
+                            <a href="https://grewp.org/es/agenda/castilla-la-mancha/ciudad-real/exposicion-microlive-imagenes-que-revelan-mundos-ciencia-13140" target="_blank" rel="noopener noreferrer" class="p-3 bg-white rounded-xl border border-slate-200 hover:border-emerald-400 hover:text-emerald-700 transition flex justify-between items-center">
+                                <span><strong>Grewp</strong> · Agenda Ciudad Real</span>
+                                <span class="text-slate-400">&nearr;</span>
+                            </a>
+                            <a href="https://campinatura.es/tema-camper/la-aventura-de-ver-lo-invisible-de-las-primeras-lentes-a-la-microscopia-moderna-instrumentos-descubrimientos-y-aplicaciones/" target="_blank" rel="noopener noreferrer" class="p-3 bg-white rounded-xl border border-slate-200 hover:border-emerald-400 hover:text-emerald-700 transition flex justify-between items-center">
+                                <span><strong>Campinatura</strong> · Reseña naturaleza</span>
+                                <span class="text-slate-400">&nearr;</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PÁGINA 5: GALERÍA ==================== -->
+        <section id="galeria" class="page-section hidden-section fade-in bg-slate-50">
+            <!-- Cabecera con imagen difuminada -->
+            <div class="relative bg-slate-900 text-white overflow-hidden">
+                <div class="absolute inset-0">
+                    <img src="img/visita_1_1.jpg" class="w-full h-full object-cover opacity-50 blur-[2px] scale-105" alt="Galería MICROLIVE">
+                    <div class="absolute inset-0 bg-gradient-to-b from-slate-900/60 to-slate-900/90"></div>
+                </div>
+                <div class="relative max-w-7xl mx-auto px-4 py-16 sm:px-6 lg:px-8 text-center">
+                    <h2 class="text-sm font-bold text-purple-400 uppercase tracking-widest mb-2">Álbum Fotográfico</h2>
+                    <h3 class="text-4xl font-extrabold text-white">Galería Multimedia</h3>
+                    <p class="text-slate-300 mt-4 max-w-2xl mx-auto">Recorrido visual por las visitas escolares y talleres de MICROLIVE.</p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 py-14 sm:px-6 lg:px-8">
+                <!-- Submenú minimalista con línea inferior -->
+                <div class="flex overflow-x-auto sm:flex-wrap sm:justify-center gap-5 sm:gap-6 border-b border-slate-200 mb-10 sm:mb-12 pb-px">
+                    <button onclick="showGalleryTab('visita1')" id="gtab-visita1" class="gallery-tab whitespace-nowrap flex-shrink-0 pb-4 px-2 text-sm font-semibold border-b-2 border-purple-600 text-purple-600 transition">
+                        1ª Visita ETSII (12 Nov)
+                    </button>
+                    <button onclick="showGalleryTab('visita2')" id="gtab-visita2" class="gallery-tab whitespace-nowrap flex-shrink-0 pb-4 px-2 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300 transition">
+                        2ª Visita ETSII (13 Nov)
+                    </button>
+                    <button onclick="showGalleryTab('madrid')" id="gtab-madrid" class="gallery-tab whitespace-nowrap flex-shrink-0 pb-4 px-2 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300 transition">
+                        Talleres Madrid (16–17 Nov)
+                    </button>
+                    <button onclick="showGalleryTab('visita3')" id="gtab-visita3" class="gallery-tab whitespace-nowrap flex-shrink-0 pb-4 px-2 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300 transition">
+                        3ª Visita ETSII (23 Nov)
+                    </button>
+                    <button onclick="showGalleryTab('visita4')" id="gtab-visita4" class="gallery-tab whitespace-nowrap flex-shrink-0 pb-4 px-2 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300 transition">
+                        4ª Visita ETSII (24 Nov)
+                    </button>
+                    <button onclick="showGalleryTab('taller28nov')" id="gtab-taller28nov" class="gallery-tab whitespace-nowrap flex-shrink-0 pb-4 px-2 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300 transition">
+                        Taller BPE (28 Nov)
+                    </button>
+                </div>
+
+                <!-- ÁLBUM 1: 1ª Visita ETSII -->
+                <div id="gpanel-visita1" class="gallery-panel fade-in bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="mb-6">
+                        <h3 class="text-xl font-bold text-slate-900">1ª Visita Sala ETSII (12 de noviembre)</h3>
+                        <p class="text-sm text-slate-500">Colegio Hermano Gárate · 4º de la ESO</p>
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/visita_1_1.jpg', '1ª Visita Sala ETSII')">
+                            <img src="img/visita_1_1.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="1ª Visita Sala ETSII - Foto 1">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/visita_1_2.jpg', '1ª Visita Sala ETSII')">
+                            <img src="img/visita_1_2.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="1ª Visita Sala ETSII - Foto 2">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/visita_1_3.jpg', '1ª Visita Sala ETSII')">
+                            <img src="img/visita_1_3.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="1ª Visita Sala ETSII - Foto 3">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/visita_1_4.jpg', '1ª Visita Sala ETSII')">
+                            <img src="img/visita_1_4.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="1ª Visita Sala ETSII - Foto 4">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ÁLBUM 2: 2ª Visita ETSII -->
+                <div id="gpanel-visita2" class="gallery-panel hidden-section fade-in bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="mb-6">
+                        <h3 class="text-xl font-bold text-slate-900">2ª Visita Sala ETSII (13 de noviembre)</h3>
+                        <p class="text-sm text-slate-500">IES Santa María de Alarcos e IES Atenea · 4º de la ESO</p>
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/visita_2_1.jpg', '2ª Visita Sala ETSII')">
+                            <img src="img/visita_2_1.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="2ª Visita Sala ETSII - Foto 1">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/visita_2_2.jpg', '2ª Visita Sala ETSII')">
+                            <img src="img/visita_2_2.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="2ª Visita Sala ETSII - Foto 2">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/visita_2_3.jpg', '2ª Visita Sala ETSII')">
+                            <img src="img/visita_2_3.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="2ª Visita Sala ETSII - Foto 3">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/visita_2_4.jpg', '2ª Visita Sala ETSII')">
+                            <img src="img/visita_2_4.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="2ª Visita Sala ETSII - Foto 4">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/visita_2_5.jpg', '2ª Visita Sala ETSII')">
+                            <img src="img/visita_2_5.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="2ª Visita Sala ETSII - Foto 5">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ÁLBUM 3: Talleres Madrid -->
+                <div id="gpanel-madrid" class="gallery-panel hidden-section fade-in bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="mb-6">
+                        <h3 class="text-xl font-bold text-slate-900">Talleres en Madrid (16 y 17 de noviembre)</h3>
+                        <p class="text-sm text-slate-500">Semana de la Ciencia · Instituto de Óptica «Daza de Valdés» (CSIC)</p>
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/talleres_madrid_1.jpg', 'Talleres Madrid (16–17 Nov)')">
+                            <img src="img/talleres_madrid_1.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Talleres Madrid - Foto 1">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/talleres_madrid_2.jpg', 'Talleres Madrid (16–17 Nov)')">
+                            <img src="img/talleres_madrid_2.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Talleres Madrid - Foto 2">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/talleres_madrid_3.jpg', 'Talleres Madrid (16–17 Nov)')">
+                            <img src="img/talleres_madrid_3.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Talleres Madrid - Foto 3">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/talleres_madrid_4.jpg', 'Talleres Madrid (16–17 Nov)')">
+                            <img src="img/talleres_madrid_4.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Talleres Madrid - Foto 4">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/talleres_madrid_5.jpg', 'Talleres Madrid (16–17 Nov)')">
+                            <img src="img/talleres_madrid_5.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Talleres Madrid - Foto 5">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/talleres_madrid_6.jpg', 'Talleres Madrid (16–17 Nov)')">
+                            <img src="img/talleres_madrid_6.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Talleres Madrid - Foto 6">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/talleres_madrid_7.jpg', 'Talleres Madrid (16–17 Nov)')">
+                            <img src="img/talleres_madrid_7.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Talleres Madrid - Foto 7">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ÁLBUM 4: 3ª Visita ETSII -->
+                <div id="gpanel-visita3" class="gallery-panel hidden-section fade-in bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="mb-6">
+                        <h3 class="text-xl font-bold text-slate-900">3ª Visita Sala ETSII (23 de noviembre)</h3>
+                        <p class="text-sm text-slate-500">IES Santa María de Alarcos · 3º de la ESO</p>
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/1ae1ca8a-c9d4-499e-b6e4-1791e2aa5159.jpg', '3ª Visita Sala ETSII')">
+                            <img src="img/1ae1ca8a-c9d4-499e-b6e4-1791e2aa5159.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="3ª Visita Sala ETSII - Foto 1">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/4b73b643-00b7-4e43-8656-88dc51444dae.jpg', '3ª Visita Sala ETSII')">
+                            <img src="img/4b73b643-00b7-4e43-8656-88dc51444dae.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="3ª Visita Sala ETSII - Foto 2">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/5d269b8a-93c4-488b-9485-9f8d1d8b0eb0.jpg', '3ª Visita Sala ETSII')">
+                            <img src="img/5d269b8a-93c4-488b-9485-9f8d1d8b0eb0.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="3ª Visita Sala ETSII - Foto 3">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/7c330f59-92fd-4c1d-8eb9-3f2751eeea8b.jpg', '3ª Visita Sala ETSII')">
+                            <img src="img/7c330f59-92fd-4c1d-8eb9-3f2751eeea8b.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="3ª Visita Sala ETSII - Foto 4">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/52f0d995-3cd5-46a3-8b80-4834ea796025.jpg', '3ª Visita Sala ETSII')">
+                            <img src="img/52f0d995-3cd5-46a3-8b80-4834ea796025.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="3ª Visita Sala ETSII - Foto 5">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/87b23082-72d0-4ffa-8c09-920d57265243.jpg', '3ª Visita Sala ETSII')">
+                            <img src="img/87b23082-72d0-4ffa-8c09-920d57265243.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="3ª Visita Sala ETSII - Foto 6">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/146a392e-881a-4429-80ad-e49645546405.jpg', '3ª Visita Sala ETSII')">
+                            <img src="img/146a392e-881a-4429-80ad-e49645546405.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="3ª Visita Sala ETSII - Foto 7">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/1632e87c-409d-47f6-8a25-fdbbc71a4c76.jpg', '3ª Visita Sala ETSII')">
+                            <img src="img/1632e87c-409d-47f6-8a25-fdbbc71a4c76.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="3ª Visita Sala ETSII - Foto 8">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/4428c228-56c8-40a8-834c-77f549e430b1.jpg', '3ª Visita Sala ETSII')">
+                            <img src="img/4428c228-56c8-40a8-834c-77f549e430b1.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="3ª Visita Sala ETSII - Foto 9">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/a1aaee2f-1242-499a-8ec4-bf86c1e337e6.jpg', '3ª Visita Sala ETSII')">
+                            <img src="img/a1aaee2f-1242-499a-8ec4-bf86c1e337e6.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="3ª Visita Sala ETSII - Foto 10">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/b2dee4e9-fe5e-4f2a-a65d-97b2508284c2.jpg', '3ª Visita Sala ETSII')">
+                            <img src="img/b2dee4e9-fe5e-4f2a-a65d-97b2508284c2.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="3ª Visita Sala ETSII - Foto 11">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/c037340e-471a-4f90-8d95-ada866d38e3b.jpg', '3ª Visita Sala ETSII')">
+                            <img src="img/c037340e-471a-4f90-8d95-ada866d38e3b.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="3ª Visita Sala ETSII - Foto 12">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/d6518b8f-7fb6-4a2c-ab2a-61de8164d8a1.jpg', '3ª Visita Sala ETSII')">
+                            <img src="img/d6518b8f-7fb6-4a2c-ab2a-61de8164d8a1.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="3ª Visita Sala ETSII - Foto 13">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/fa6d57d0-f150-4470-a02a-d510bb96152a.jpg', '3ª Visita Sala ETSII')">
+                            <img src="img/fa6d57d0-f150-4470-a02a-d510bb96152a.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="3ª Visita Sala ETSII - Foto 14">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/fe2342ba-a9ec-48a0-bd11-cb297b46241d.jpg', '3ª Visita Sala ETSII')">
+                            <img src="img/fe2342ba-a9ec-48a0-bd11-cb297b46241d.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="3ª Visita Sala ETSII - Foto 15">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ÁLBUM 5: 4ª Visita ETSII -->
+                <div id="gpanel-visita4" class="gallery-panel hidden-section fade-in bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="mb-6">
+                        <h3 class="text-xl font-bold text-slate-900">4ª Visita Sala ETSII (24 de noviembre)</h3>
+                        <p class="text-sm text-slate-500">IES Marmaria (Membrilla) · 50 alumnos</p>
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/2c9756a7-c42d-4dae-bc99-2de47886ec38.jpg', '4ª Visita Sala ETSII')">
+                            <img src="img/2c9756a7-c42d-4dae-bc99-2de47886ec38.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="4ª Visita Sala ETSII - Foto 1">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/3ea9d119-3cc7-4352-955a-75d651e614e9.jpg', '4ª Visita Sala ETSII')">
+                            <img src="img/3ea9d119-3cc7-4352-955a-75d651e614e9.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="4ª Visita Sala ETSII - Foto 2">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/052e64f4-8884-49ab-ace6-fd268b5fa53e.jpg', '4ª Visita Sala ETSII')">
+                            <img src="img/052e64f4-8884-49ab-ace6-fd268b5fa53e.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="4ª Visita Sala ETSII - Foto 3">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/3510cb0e-7571-4b10-986c-49fbb8f993a2.jpg', '4ª Visita Sala ETSII')">
+                            <img src="img/3510cb0e-7571-4b10-986c-49fbb8f993a2.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="4ª Visita Sala ETSII - Foto 4">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/3359375e-9af4-458d-a529-6b29be268f67.jpg', '4ª Visita Sala ETSII')">
+                            <img src="img/3359375e-9af4-458d-a529-6b29be268f67.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="4ª Visita Sala ETSII - Foto 5">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/87018161-deb5-47c6-8b75-ad6e116ba677.jpg', '4ª Visita Sala ETSII')">
+                            <img src="img/87018161-deb5-47c6-8b75-ad6e116ba677.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="4ª Visita Sala ETSII - Foto 6">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/b2f9658a-08df-458e-9c8a-a583145a7e54.jpg', '4ª Visita Sala ETSII')">
+                            <img src="img/b2f9658a-08df-458e-9c8a-a583145a7e54.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="4ª Visita Sala ETSII - Foto 7">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/b97efe33-7b8f-4f70-baed-3fa369b5099b.jpg', '4ª Visita Sala ETSII')">
+                            <img src="img/b97efe33-7b8f-4f70-baed-3fa369b5099b.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="4ª Visita Sala ETSII - Foto 8">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/c640e421-bcc7-4be0-a69c-1b507402af90.jpg', '4ª Visita Sala ETSII')">
+                            <img src="img/c640e421-bcc7-4be0-a69c-1b507402af90.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="4ª Visita Sala ETSII - Foto 9">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/d9a546a8-0e40-49a3-bcd1-a42e04662ab1.jpg', '4ª Visita Sala ETSII')">
+                            <img src="img/d9a546a8-0e40-49a3-bcd1-a42e04662ab1.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="4ª Visita Sala ETSII - Foto 10">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/d086ea1d-5342-4ec7-b3e8-5d852b95c96e.jpg', '4ª Visita Sala ETSII')">
+                            <img src="img/d086ea1d-5342-4ec7-b3e8-5d852b95c96e.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="4ª Visita Sala ETSII - Foto 11">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/f4e856d3-c09c-4710-802f-84b620455de6.jpg', '4ª Visita Sala ETSII')">
+                            <img src="img/f4e856d3-c09c-4710-802f-84b620455de6.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="4ª Visita Sala ETSII - Foto 12">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/f13ae241-f2be-4288-84e7-8647d5ff9302.jpg', '4ª Visita Sala ETSII')">
+                            <img src="img/f13ae241-f2be-4288-84e7-8647d5ff9302.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="4ª Visita Sala ETSII - Foto 13">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/f9004d80-f412-4a73-b56a-cf643d4ca8ee.jpg', '4ª Visita Sala ETSII')">
+                            <img src="img/f9004d80-f412-4a73-b56a-cf643d4ca8ee.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="4ª Visita Sala ETSII - Foto 14">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ÁLBUM 6: Taller BPE 28 Nov -->
+                <div id="gpanel-taller28nov" class="gallery-panel hidden-section fade-in bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="mb-6">
+                        <h3 class="text-xl font-bold text-slate-900">Taller «Detectives de lo invisible: de la hoja al píxel con la IA» (28 de noviembre)</h3>
+                        <p class="text-sm text-slate-500">Biblioteca Pública del Estado (Ciudad Real) · Impartido por Mª Gloria Bueno (VISILAB-UCLM)</p>
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/6cdb003b-2afa-4018-b0f6-c5693a2de221.jpg', 'Taller BPE (28 Nov)')">
+                            <img src="img/6cdb003b-2afa-4018-b0f6-c5693a2de221.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Taller BPE 28 Nov - Foto 1">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/3407dda9-942b-428c-ba9e-cf9cbd03c133.jpg', 'Taller BPE (28 Nov)')">
+                            <img src="img/3407dda9-942b-428c-ba9e-cf9cbd03c133.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Taller BPE 28 Nov - Foto 2">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/3906e867-4c1e-4bc9-b2c0-592b416181b2.jpg', 'Taller BPE (28 Nov)')">
+                            <img src="img/3906e867-4c1e-4bc9-b2c0-592b416181b2.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Taller BPE 28 Nov - Foto 3">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PÁGINA 6: MATERIAL ==================== -->
+        <section id="material" class="page-section hidden-section fade-in bg-slate-50">
+            <!-- Cabecera con imagen difuminada -->
+            <div class="relative bg-slate-900 text-white overflow-hidden">
+                <div class="absolute inset-0">
+                    <img src="img/visita_2_5.jpg" class="w-full h-full object-cover opacity-50 blur-[2px] scale-105" alt="Material divulgativo">
+                    <div class="absolute inset-0 bg-gradient-to-b from-slate-900/60 to-slate-900/90"></div>
+                </div>
+                <div class="relative max-w-7xl mx-auto px-4 py-16 sm:px-6 lg:px-8 text-center">
+                    <h2 class="text-sm font-bold text-purple-400 uppercase tracking-widest mb-2">Recursos</h2>
+                    <h3 class="text-4xl font-extrabold text-white">Material</h3>
+                    <p class="text-slate-300 mt-4 max-w-2xl mx-auto">Documentación, guías y recursos descargables del proyecto.</p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 py-14 sm:px-6 lg:px-8 space-y-12">
+                <!-- BLOQUE 1: TRÍPTICOS INFORMATIVOS -->
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span>
+                        <h4 class="text-xl font-bold text-slate-900">Trípticos de la Exposición</h4>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- PDF 1: Tríptico General MICROLIVE -->
+                        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm hover:shadow-md hover:border-purple-200 transition flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-start justify-between gap-4 mb-4">
+                                    <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center flex-shrink-0">
+                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                                    </div>
+                                    <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">PDF · 2 páginas</span>
+                                </div>
+                                <h5 class="text-lg font-bold text-slate-900 mb-2">Tríptico MICROLIVE: La aventura de ver lo invisible</h5>
+                                <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                                    Guía general de la triple exposición en Ciudad Real: recorrido por la Sala ACUA, la Biblioteca Pública del Estado y la ETS de Ingeniería Industrial, actividades complementarias y créditos del proyecto.
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap gap-3 pt-4 border-t border-slate-100">
+                                <button onclick="openPdfModal('docs/MICROLIVE_Triptico_Exposicion.pdf', 'Tríptico MICROLIVE: La aventura de ver lo invisible', 'MICROLIVE_Triptico_Exposicion.pdf')" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                                    Vista previa
+                                </button>
+                                <a href="docs/MICROLIVE_Triptico_Exposicion.pdf" download="MICROLIVE_Triptico_Exposicion.pdf" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-semibold text-sm transition">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                                    Descargar PDF
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- PDF 2: Tríptico El universo de lo invisible -->
+                        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm hover:shadow-md hover:border-purple-200 transition flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-start justify-between gap-4 mb-4">
+                                    <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center flex-shrink-0">
+                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                                    </div>
+                                    <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">PDF · 2 páginas</span>
+                                </div>
+                                <h5 class="text-lg font-bold text-slate-900 mb-2">El universo de lo invisible: microfotografía, arte y ciencia</h5>
+                                <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                                    Folleto divulgativo sobre el origen artístico e histórico de la muestra, las técnicas de iluminación en microscopía y el homenaje a pioneros de la ilustración y la ciencia microscópica.
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap gap-3 pt-4 border-t border-slate-100">
+                                <button onclick="openPdfModal('docs/MICROLIVE_Triptico_Universo_Invisible.pdf', 'El universo de lo invisible: microfotografía, arte y ciencia', 'MICROLIVE_Triptico_Universo_Invisible.pdf')" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                                    Vista previa
+                                </button>
+                                <a href="docs/MICROLIVE_Triptico_Universo_Invisible.pdf" download="MICROLIVE_Triptico_Universo_Invisible.pdf" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-semibold text-sm transition">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                                    Descargar PDF
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BLOQUE 2: PANELES DIVULGATIVOS -->
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
+                        <h4 class="text-xl font-bold text-slate-900">Paneles Divulgativos: Microscopía e Inteligencia Artificial</h4>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- PDF 3: Paneles Parte I -->
+                        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm hover:shadow-md hover:border-purple-200 transition flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-start justify-between gap-4 mb-4">
+                                    <div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center flex-shrink-0">
+                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                                    </div>
+                                    <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">PDF · 10 páginas</span>
+                                </div>
+                                <h5 class="text-lg font-bold text-slate-900 mb-2">Fundamentos y Técnicas de Microscopía e IA</h5>
+                                <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                                    Colección de paneles explicativos: cómo ven el ojo humano y el ordenador, ilusiones ópticas, anatomía del microscopio, procesado de imagen con IA y fundamentos de campo claro, contraste de fases, fluorescencia, confocal, SEM y TEM.
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap gap-3 pt-4 border-t border-slate-100">
+                                <button onclick="openPdfModal('docs/MICROLIVE_Paneles_Fundamentos_y_Tecnicas.pdf', 'Fundamentos y Técnicas de Microscopía e IA', 'MICROLIVE_Paneles_Fundamentos_y_Tecnicas.pdf')" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                                    Vista previa
+                                </button>
+                                <a href="docs/MICROLIVE_Paneles_Fundamentos_y_Tecnicas.pdf" download="MICROLIVE_Paneles_Fundamentos_y_Tecnicas.pdf" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-semibold text-sm transition">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                                    Descargar PDF
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- PDF 4: Paneles Parte II -->
+                        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm hover:shadow-md hover:border-purple-200 transition flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-start justify-between gap-4 mb-4">
+                                    <div class="w-12 h-12 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center flex-shrink-0">
+                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                                    </div>
+                                    <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">PDF · 6 páginas</span>
+                                </div>
+                                <h5 class="text-lg font-bold text-slate-900 mb-2">Ejemplos de Imágenes Microscópicas por Técnica</h5>
+                                <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                                    Selección comentada de micrografías reales obtenidas con las seis técnicas principales: diatomeas, estomas, tejido renal, amebas, fibroblastos, organoides cerebrales, pez cebra, polen, virus y orgánulos celulares.
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap gap-3 pt-4 border-t border-slate-100">
+                                <button onclick="openPdfModal('docs/MICROLIVE_Paneles_Ejemplos_Microscopia.pdf', 'Ejemplos de Imágenes Microscópicas por Técnica', 'MICROLIVE_Paneles_Ejemplos_Microscopia.pdf')" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                                    Vista previa
+                                </button>
+                                <a href="docs/MICROLIVE_Paneles_Ejemplos_Microscopia.pdf" download="MICROLIVE_Paneles_Ejemplos_Microscopia.pdf" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-semibold text-sm transition">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                                    Descargar PDF
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-auto">
+        <!-- Entidades y Financiación -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8 text-center">
+            <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-6">
+                Organizan, colaboran y financian
+            </p>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-x-8 md:gap-x-12 gap-y-8 items-center justify-items-center max-w-5xl mx-auto">
+                <a href="https://www.uclm.es/ciudad-real/etsii" target="_blank" rel="noopener noreferrer" class="hover:opacity-80 hover:scale-105 transition">
+                    <img src="img/logo_etsii.png" alt="ETS de Ingeniería Industrial de Ciudad Real" class="h-20 md:h-24 -my-2 w-auto max-w-full object-contain">
+                </a>
+                <a href="https://www.fecyt.es/" target="_blank" rel="noopener noreferrer" class="hover:opacity-80 hover:scale-105 transition">
+                    <img src="img/logo_fecyt.png" alt="Ministerio de Ciencia, Innovación y Universidades - FECYT" class="h-12 md:h-14 w-auto max-w-full object-contain">
+                </a>
+                <a href="https://www.uclm.es/" target="_blank" rel="noopener noreferrer" class="hover:opacity-80 hover:scale-105 transition">
+                    <img src="img/logo_uclm.png" alt="Universidad de Castilla-La Mancha" class="h-12 md:h-14 w-auto max-w-full object-contain">
+                </a>
+                <a href="https://visilab.etsii.uclm.es/?page_id=1029" target="_blank" rel="noopener noreferrer" class="hover:opacity-80 hover:scale-105 transition">
+                    <img src="img/logo_visilab.png" alt="Grupo VISILAB" class="h-11 md:h-12 w-auto max-w-full object-contain">
+                </a>
+                <a href="https://www.csic.es/es" target="_blank" rel="noopener noreferrer" class="hover:opacity-80 hover:scale-105 transition">
+                    <img src="img/logo_csic.png" alt="CSIC - Instituto de Óptica" class="h-11 md:h-12 w-auto max-w-full object-contain">
+                </a>
+                <img src="img/logo_opticai.png" alt="OPTIC AI" class="h-11 md:h-12 w-auto max-w-full object-contain">
+            </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="border-t border-slate-100 py-6 px-4 text-center">
+            <p class="text-slate-500 text-sm font-medium">&copy; 2026 Proyecto MICROLIVE - Ciudad Real.</p>
+            <p class="text-slate-400 text-xs mt-1">Apoyado por UCLM, CSIC y FECYT.</p>
+        </div>
+    </footer>
+
+    <!-- Botón volver arriba -->
+    <button id="scrollTopBtn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Volver arriba"
+        class="fixed bottom-6 right-6 z-40 p-3 rounded-full bg-slate-800/50 text-white shadow-lg hover:bg-purple-600 hover:scale-105 transition-all duration-300 opacity-0 pointer-events-none backdrop-blur-sm">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/>
+        </svg>
+    </button>
+
+    <!-- Visor a pantalla completa (Lightbox) -->
+    <div id="lightbox" class="fixed inset-0 z-[100] bg-slate-950/50 hidden flex-col items-center justify-center p-4 backdrop-blur-md select-none" onclick="closeLightbox()">        <!-- Botón cerrar -->
+        <button onclick="closeLightbox()" class="absolute top-5 right-5 text-white/70 hover:text-white transition z-10 p-2" aria-label="Cerrar">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+
+        <!-- Zona central: Flecha Izq + Imagen + Flecha Dcha -->
+        <div class="relative flex items-center justify-center max-w-full p-1 sm:p-4" onclick="event.stopPropagation()">
+            <!-- Flecha Izquierda -->
+            <button onclick="this.blur(); changeLightboxImage(-1)" class="p-2 sm:p-3 mr-1.5 sm:mr-6 rounded-full bg-white/10 hover:bg-white/25 focus:outline-none text-white transition flex-shrink-0" aria-label="Imagen anterior">
+                <svg class="w-5 h-5 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+
+            <!-- Imagen Principal -->
+            <img id="lightbox-img" src="" alt="" class="max-h-[68vh] max-w-[68vw] sm:max-w-[75vw] rounded-lg shadow-2xl object-contain transition-opacity duration-200">
+
+            <!-- Flecha Derecha -->
+            <button onclick="this.blur(); changeLightboxImage(1)" class="p-2 sm:p-3 ml-1.5 sm:ml-6 rounded-full bg-white/10 hover:bg-white/25 focus:outline-none text-white transition flex-shrink-0" aria-label="Imagen siguiente">
+                <svg class="w-5 h-5 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </button>
+        </div>
+
+        <!-- Pie de foto y contador -->
+        <p id="lightbox-caption" class="text-slate-300 text-sm mt-2 mb-3 font-medium" onclick="event.stopPropagation()"></p>
+
+        <!-- Tira de miniaturas inferior -->
+        <div class="w-fit max-w-[95vw] overflow-x-auto py-4 px-5" onclick="event.stopPropagation()">
+            <div id="lightbox-thumbs" class="flex items-center justify-center gap-3 min-w-max mx-auto">
+                <!-- Se rellena automáticamente por JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Visor de PDF (Modal) -->
+    <div id="pdf-modal" class="fixed inset-0 z-[100] bg-slate-950/75 hidden items-center justify-center p-3 sm:p-6 backdrop-blur-md" onclick="closePdfModal()">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-5xl h-[88vh] flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+            <!-- Barra superior del visor -->
+            <div class="flex items-center justify-between gap-4 px-4 sm:px-6 py-3.5 border-b border-slate-200 bg-slate-50">
+                <h4 id="pdf-modal-title" class="font-bold text-slate-900 text-sm sm:text-base truncate">Documento PDF</h4>
+                <div class="flex items-center gap-2 flex-shrink-0">
+                    <a id="pdf-modal-newtab" href="#" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-200 transition">
+                        Abrir en pestaña &nearr;
+                    </a>
+                    <a id="pdf-modal-download" href="#" download class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold transition">
+                        Descargar
+                    </a>
+                    <button onclick="closePdfModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-800 hover:bg-slate-200 transition" aria-label="Cerrar visor">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+            </div>
+            <!-- Contenido PDF -->
+            <div class="flex-grow bg-slate-200 relative">
+                <iframe id="pdf-modal-frame" src="" class="w-full h-full border-0" title="Vista previa de PDF"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Visor de Códigos QR de Audioguías (Modal) -->
+    <div id="qr-modal" class="fixed inset-0 z-[100] bg-slate-950/75 hidden items-center justify-center p-4 backdrop-blur-md" onclick="closeQrModal()">
+        <div id="qr-modal-card" class="bg-white rounded-2xl shadow-2xl w-full max-w-md max-h-[90vh] flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+            <!-- Cabecera -->
+            <div class="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 border-b border-slate-200 bg-slate-50">
+                <div>
+                    <h4 id="qr-modal-title" class="font-bold text-slate-900 text-base sm:text-lg">Audioguías</h4>
+                    <p id="qr-modal-subtitle" class="text-xs text-slate-500 mt-0.5">Escanea el código con la cámara de tu móvil</p>
+                </div>
+                <button onclick="closeQrModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-800 hover:bg-slate-200 transition" aria-label="Cerrar">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <!-- Contenido con los QR -->
+            <div class="p-6 overflow-y-auto">
+                <div id="qr-modal-grid" class="grid gap-6">
+                    <!-- Se rellena automáticamente por JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Scripts para el correcto funcionamiento -->
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const openIcon = document.getElementById('menu-icon-open');
+            const closeIcon = document.getElementById('menu-icon-close');
+            menu.classList.toggle('hidden');
+            openIcon.classList.toggle('hidden');
+            closeIcon.classList.toggle('hidden');
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('mobile-menu').classList.add('hidden');
+            document.getElementById('menu-icon-open').classList.remove('hidden');
+            document.getElementById('menu-icon-close').classList.add('hidden');
+        }
+
+        function updatePage() {
+            let targetId = window.location.hash.substring(1) || 'inicio';
+            
+            // Oculta todas las secciones
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.add('hidden-section');
+            });
+            
+            // Elimina la clase activa de todos los enlaces (PC y móvil)
+            document.querySelectorAll('nav a').forEach(link => {
+                link.classList.remove('text-purple-600');
+            });
+            
+            // Muestra la sección target
+            const targetSection = document.getElementById(targetId);
+            if (targetSection) {
+                targetSection.classList.remove('hidden-section');
+                // Colorear el enlace activo en PC y en móvil
+                document.querySelectorAll(`nav a[href="#${targetId}"]`).forEach(link => {
+                    link.classList.add('text-purple-600');
+                });
+            } else {
+                document.getElementById('inicio').classList.remove('hidden-section');
+            }
+            
+            closeMobileMenu();
+            window.scrollTo(0, 0);
+
+            if (targetId === 'inicio' || !targetSection) {
+                shuffleExpoSlides();
+                renderExpoSlide();
+                if (isExpoPlaying) startExpoTimer();
+            } else {
+                clearInterval(expoSlideTimer);
+            }
+        }
+
+        window.addEventListener('hashchange', updatePage);
+        window.addEventListener('load', updatePage);
+
+        function showActivityTab(tabName) {
+            const activeClasses = ['bg-purple-600', 'text-white', 'shadow-sm', 'hover:bg-purple-700'];
+            const inactiveClasses = ['bg-white', 'text-slate-600', 'border', 'border-slate-200', 'hover:border-purple-300', 'hover:text-purple-600'];
+
+            // Oculta todos los paneles y muestra solo el seleccionado
+            document.querySelectorAll('.activity-panel').forEach(panel => {
+                panel.classList.add('hidden-section');
+            });
+            document.getElementById('panel-' + tabName).classList.remove('hidden-section');
+
+            // Resetea todos los botones y marca el activo
+            document.querySelectorAll('.activity-tab').forEach(btn => {
+                btn.classList.remove(...activeClasses);
+                btn.classList.add(...inactiveClasses);
+            });
+            const activeBtn = document.getElementById('tab-' + tabName);
+            activeBtn.classList.remove(...inactiveClasses);
+            activeBtn.classList.add(...activeClasses);
+        }
+
+        function showGalleryTab(tabName) {
+            const activeClasses = ['border-purple-600', 'text-purple-600'];
+            const inactiveClasses = ['border-transparent', 'text-slate-500', 'hover:text-slate-800', 'hover:border-slate-300'];
+
+            document.querySelectorAll('.gallery-panel').forEach(panel => {
+                panel.classList.add('hidden-section');
+            });
+            document.getElementById('gpanel-' + tabName).classList.remove('hidden-section');
+
+            document.querySelectorAll('.gallery-tab').forEach(btn => {
+                btn.classList.remove(...activeClasses);
+                btn.classList.add(...inactiveClasses);
+            });
+            const activeBtn = document.getElementById('gtab-' + tabName);
+            activeBtn.classList.remove(...inactiveClasses);
+            activeBtn.classList.add(...activeClasses);
+        }
+
+        let currentAlbumImages = [];
+        let currentLightboxIndex = 0;
+        let currentLightboxCaption = '';
+
+        function openLightbox(src, caption, single = false) {
+            if (single) {
+                currentAlbumImages = [src];
+                currentLightboxIndex = 0;
+            } else {
+                const activePanel = document.querySelector('.gallery-panel:not(.hidden-section)');
+                if (activePanel) {
+                    currentAlbumImages = Array.from(activePanel.querySelectorAll('img')).map(img => img.getAttribute('src'));
+                    currentLightboxIndex = currentAlbumImages.indexOf(src);
+                    if (currentLightboxIndex === -1) currentLightboxIndex = 0;
+                } else {
+                    currentAlbumImages = [src];
+                    currentLightboxIndex = 0;
+                }
+            }
+
+            currentLightboxCaption = caption;
+            renderLightbox();
+
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function renderLightbox() {
+            const img = document.getElementById('lightbox-img');
+            const captionEl = document.getElementById('lightbox-caption');
+            const thumbsContainer = document.getElementById('lightbox-thumbs');
+            const arrows = document.querySelectorAll('#lightbox button[onclick*="changeLightboxImage"]');
+            
+            img.src = currentAlbumImages[currentLightboxIndex];
+            const isMultiple = currentAlbumImages.length > 1;
+
+            // Muestra u oculta flechas y contador según si es foto individual o álbum
+            arrows.forEach(btn => btn.classList.toggle('hidden', !isMultiple));
+            captionEl.textContent = isMultiple
+                ? `${currentLightboxCaption} (${currentLightboxIndex + 1} / ${currentAlbumImages.length})`
+                : currentLightboxCaption;
+
+            // Genera la tira de miniaturas solo si hay varias fotos
+            thumbsContainer.innerHTML = '';
+            if (!isMultiple) return;
+
+            currentAlbumImages.forEach((imgSrc, index) => {
+                const isActive = index === currentLightboxIndex;
+                const thumb = document.createElement('img');
+                thumb.src = imgSrc;
+                thumb.alt = `Miniatura ${index + 1}`;
+                thumb.className = `w-14 h-14 sm:w-16 sm:h-16 object-cover rounded-md cursor-pointer transition-all duration-200 ${
+                    isActive
+                        ? 'ring-2 ring-purple-400 scale-110 opacity-100 shadow-lg'
+                        : 'opacity-45 hover:opacity-80'
+                }`;
+                thumb.onclick = () => {
+                    thumb.blur();
+                    currentLightboxIndex = index;
+                    renderLightbox();
+                };
+                thumbsContainer.appendChild(thumb);
+
+                if (isActive) {
+                    setTimeout(() => thumb.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }), 10);
+                }
+            });
+        }
+
+        function changeLightboxImage(direction) {
+            if (currentAlbumImages.length <= 1) return;
+            // Bucle circular: de la última vuelve a la primera y viceversa
+            currentLightboxIndex = (currentLightboxIndex + direction + currentAlbumImages.length) % currentAlbumImages.length;
+            renderLightbox();
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.add('hidden');
+            lightbox.classList.remove('flex');
+            document.body.style.overflow = '';
+
+            if (resumeExpoOnLightboxClose) {
+                resumeExpoOnLightboxClose = false;
+                if (isExpoPlaying) {
+                    startExpoTimer();
+                }
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            const lightbox = document.getElementById('lightbox');
+            if (lightbox.classList.contains('hidden')) return;
+
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') changeLightboxImage(-1);
+            if (e.key === 'ArrowRight') changeLightboxImage(1);
+        });
+
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+                scrollTopBtn.classList.add('opacity-100');
+            } else {
+                scrollTopBtn.classList.add('opacity-0', 'pointer-events-none');
+                scrollTopBtn.classList.remove('opacity-100');
+            }
+        });
+
+        // Cerrar menú móvil al pulsar cualquier enlace (incluso el de la pestaña actual)
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                closeMobileMenu();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        // Cerrar menú móvil al hacer clic fuera de él
+        document.addEventListener('click', (e) => {
+            const menu = document.getElementById('mobile-menu');
+            const btn = document.getElementById('mobile-menu-btn');
+            if (!menu.classList.contains('hidden') && !menu.contains(e.target) && !btn.contains(e.target)) {
+                closeMobileMenu();
+            }
+        });
+
+        // Deslizar con el dedo para cambiar de foto en el Lightbox (móvil)
+        let touchStartX = 0;
+        const lightboxEl = document.getElementById('lightbox');
+
+        lightboxEl.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        lightboxEl.addEventListener('touchend', (e) => {
+            const touchEndX = e.changedTouches[0].screenX;
+            const diff = touchStartX - touchEndX;
+            if (Math.abs(diff) > 50) { // Mínimo 50px de deslizamiento
+                changeLightboxImage(diff > 0 ? 1 : -1);
+            }
+        }, { passive: true });
+
+        // Visor modal de PDFs (Sección Material)
+        function openPdfModal(url, title, downloadName) {
+            // En móviles pequeños los navegadores suelen bloquear iframes de PDF: se abre directamente
+            if (window.innerWidth < 640) {
+                window.open(url, '_blank', 'noopener,noreferrer');
+                return;
+            }
+            document.getElementById('pdf-modal-title').textContent = title;
+            document.getElementById('pdf-modal-frame').src = url;
+            document.getElementById('pdf-modal-newtab').href = url;
+            const dlBtn = document.getElementById('pdf-modal-download');
+            dlBtn.href = url;
+            dlBtn.setAttribute('download', downloadName);
+
+            const modal = document.getElementById('pdf-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePdfModal() {
+            const modal = document.getElementById('pdf-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.getElementById('pdf-modal-frame').src = '';
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !document.getElementById('pdf-modal').classList.contains('hidden')) {
+                closePdfModal();
+            }
+        });
+
+
+        // ==================== CARRUSEL ALEATORIO DE EXPOSICIONES (INICIO) ====================
+        const expoVenues = {
+            acua:       { name: 'Sala ACUA (UCLM)',              badge: 'bg-blue-600/90' },
+            etsii:      { name: 'ETS de Ingeniería Industrial',  badge: 'bg-red-600/90' },
+            biblioteca: { name: 'Biblioteca Pública del Estado', badge: 'bg-orange-600/90' }
+        };
+
+        // Añade aquí todas las fotos que quieras (solo cambia el nombre de archivo y la sede)
+        const expoSlides = [
+            { src: 'img/536671ad-88a4-4a10-8686-4be561d8a0d8.jpg', sede: 'etsii' },
+            { src: 'img/e44be181-fe87-43fe-afc9-29c863f4a710.jpg', sede: 'etsii' },
+            { src: 'img/IMG_0222.jpg', sede: 'etsii' },
+            { src: 'img/IMG_0223.jpg', sede: 'etsii' },
+            { src: 'img/IMG_0097.jpg', sede: 'biblioteca' },
+            { src: 'img/IMG_0098.jpg', sede: 'biblioteca' },
+            { src: 'img/IMG_0099.jpg', sede: 'biblioteca' },
+            { src: 'img/IMG_0100.jpg', sede: 'biblioteca' },
+            { src: 'img/IMG_0101.jpg', sede: 'biblioteca' },
+            { src: 'img/IMG_0102.jpg', sede: 'biblioteca' },
+            { src: 'img/IMG_0103.jpg', sede: 'biblioteca' },
+            { src: 'img/IMG_0104.jpg', sede: 'biblioteca' },
+            { src: 'img/IMG_0105.jpg', sede: 'biblioteca' },
+            { src: 'img/IMG_0106.jpg', sede: 'biblioteca' },
+            { src: 'img/IMG_0107.jpg', sede: 'biblioteca' },
+            { src: 'img/IMG_0108.jpg', sede: 'biblioteca' },
+            { src: 'img/IMG_0109.jpg', sede: 'biblioteca' },
+            { src: 'img/IMG_0110.jpg', sede: 'biblioteca' },
+            { src: 'img/IMG_0111.jpg', sede: 'biblioteca' },
+            { src: 'img/IMG_0112.jpg', sede: 'biblioteca' },
+            { src: 'img/IMG_0113.jpg', sede: 'biblioteca' },
+            { src: 'img/IMG_0114.jpg', sede: 'biblioteca' },
+            { src: 'img/IMG_0115.jpg', sede: 'biblioteca' },
+            { src: 'img/IMG_0116.jpg', sede: 'biblioteca' },
+            { src: 'img/IMG_0117.jpg', sede: 'biblioteca' },
+            { src: 'img/IMG_0118.jpg', sede: 'biblioteca' },
+            { src: 'img/IMG_0119.jpg', sede: 'biblioteca' },
+            { src: 'img/IMG_0120.jpg', sede: 'biblioteca' },
+            { src: 'img/IMG_0122.jpg', sede: 'acua' },
+            { src: 'img/IMG_0123.jpg', sede: 'acua' },
+            { src: 'img/IMG_0124.jpg', sede: 'acua' },
+            { src: 'img/IMG_0125.jpg', sede: 'acua' },
+            { src: 'img/IMG_0126.jpg', sede: 'acua' },
+            { src: 'img/IMG_0127.jpg', sede: 'acua' },
+            { src: 'img/IMG_0128.jpg', sede: 'acua' },
+            { src: 'img/IMG_0129.jpg', sede: 'acua' },
+            { src: 'img/IMG_0130.jpg', sede: 'acua' },
+            { src: 'img/IMG_0131.jpg', sede: 'acua' },
+            { src: 'img/IMG_0132.jpg', sede: 'acua' },
+            { src: 'img/IMG_0133.jpg', sede: 'acua' },
+            { src: 'img/IMG_0134.jpg', sede: 'acua' },
+            { src: 'img/IMG_0135.jpg', sede: 'acua' },
+            { src: 'img/IMG_0136.jpg', sede: 'acua' },
+            { src: 'img/IMG_0137.jpg', sede: 'acua' },
+            { src: 'img/IMG_0138.jpg', sede: 'acua' },
+            { src: 'img/IMG_0139.jpg', sede: 'acua' },
+            { src: 'img/IMG_0140.jpg', sede: 'acua' },
+            { src: 'img/IMG_0141.jpg', sede: 'acua' },
+            { src: 'img/IMG_0142.jpg', sede: 'acua' },
+            { src: 'img/IMG_0143.jpg', sede: 'acua' },
+            { src: 'img/IMG_0144.jpg', sede: 'acua' },
+            { src: 'img/IMG_0145.jpg', sede: 'acua' },
+            { src: 'img/IMG_0146.jpg', sede: 'acua' },
+            { src: 'img/IMG_0147.jpg', sede: 'acua' },
+            { src: 'img/IMG_0148.jpg', sede: 'acua' },
+            { src: 'img/IMG_0149.jpg', sede: 'acua' },
+            { src: 'img/IMG_0150.jpg', sede: 'acua' },
+            { src: 'img/IMG_0151.jpg', sede: 'acua' },
+            { src: 'img/IMG_0152.jpg', sede: 'acua' },
+            { src: 'img/IMG_0153.jpg', sede: 'acua' },
+            { src: 'img/IMG_0154.jpg', sede: 'acua' },
+            { src: 'img/IMG_0155.jpg', sede: 'acua' },
+            { src: 'img/IMG_0156.jpg', sede: 'acua' },
+            { src: 'img/IMG_0157.jpg', sede: 'acua' },
+            { src: 'img/IMG_0158.jpg', sede: 'acua' },
+            { src: 'img/IMG_0159.jpg', sede: 'acua' },
+            { src: 'img/IMG_0160.jpg', sede: 'acua' },
+            { src: 'img/IMG_0161.jpg', sede: 'acua' },
+            { src: 'img/IMG_0162.jpg', sede: 'acua' },
+            { src: 'img/IMG_0163.jpg', sede: 'acua' },
+            { src: 'img/IMG_0164.jpg', sede: 'acua' },
+            { src: 'img/IMG_0165.jpg', sede: 'acua' },
+            { src: 'img/IMG_0166.jpg', sede: 'acua' },
+            { src: 'img/IMG_0167.jpg', sede: 'acua' },
+            { src: 'img/IMG_0168.jpg', sede: 'acua' },
+            { src: 'img/IMG_0169.jpg', sede: 'acua' },
+            { src: 'img/IMG_0170.jpg', sede: 'acua' },
+            { src: 'img/IMG_0171.jpg', sede: 'acua' },
+            { src: 'img/IMG_0172.jpg', sede: 'acua' },
+            { src: 'img/IMG_0173.jpg', sede: 'acua' },
+            { src: 'img/IMG_0174.jpg', sede: 'acua' }
+        ];
+
+        let shuffledExpoSlides = [];
+        let expoSlideIndex = 0;
+        let expoSlideTimer = null;
+        let isExpoPlaying = true;
+        let resumeExpoOnLightboxClose = false;
+        let activeExpoLayer = 'a';
+        let expoRenderToken = 0;
+
+        function shuffleExpoSlides() {
+            const lastSrc = shuffledExpoSlides[expoSlideIndex]?.src;
+            shuffledExpoSlides = [...expoSlides].sort(() => Math.random() - 0.5);
+            if (shuffledExpoSlides.length > 1 && shuffledExpoSlides[0].src === lastSrc) {
+                shuffledExpoSlides.push(shuffledExpoSlides.shift());
+            }
+            expoSlideIndex = 0;
+        }
+
+        function preloadNextExpoSlide(index) {
+            if (!shuffledExpoSlides.length) return;
+            const nextIdx = (index + 1) % shuffledExpoSlides.length;
+            const pre = new Image();
+            pre.src = shuffledExpoSlides[nextIdx].src;
+        }
+
+        function renderExpoSlide() {
+            if (!shuffledExpoSlides.length) return;
+            const slide = shuffledExpoSlides[expoSlideIndex];
+            const venue = expoVenues[slide.sede] || expoVenues.acua;
+            const badge = document.getElementById('expo-slide-badge');
+            const caption = document.getElementById('expo-slide-caption');
+
+            const currentImg = document.getElementById(activeExpoLayer === 'a' ? 'expo-slide-a' : 'expo-slide-b');
+            const nextLayer = activeExpoLayer === 'a' ? 'b' : 'a';
+            const nextImg = document.getElementById(nextLayer === 'a' ? 'expo-slide-a' : 'expo-slide-b');
+
+            const token = ++expoRenderToken;
+            const loader = new Image();
+            loader.src = slide.src;
+
+            const swapLayers = () => {
+                if (token !== expoRenderToken) return;
+                nextImg.src = slide.src;
+                nextImg.alt = `Exposición MICROLIVE - ${venue.name}`;
+
+                nextImg.classList.remove('opacity-0');
+                nextImg.classList.add('opacity-100');
+                currentImg.classList.remove('opacity-100');
+                currentImg.classList.add('opacity-0');
+                activeExpoLayer = nextLayer;
+
+                badge.textContent = venue.name;
+                badge.className = `absolute top-3 left-3 z-10 px-3 py-1 rounded-full text-xs font-bold text-white ${venue.badge} backdrop-blur-sm shadow-md pointer-events-none`;
+                caption.textContent = `Obras y espacios · ${venue.name}`;
+
+                preloadNextExpoSlide(expoSlideIndex);
+            };
+
+            if (loader.decode) {
+                loader.decode().then(swapLayers).catch(swapLayers);
+            } else if (loader.complete) {
+                swapLayers();
+            } else {
+                loader.onload = swapLayers;
+                loader.onerror = swapLayers;
+            }
+        }
+
+        function nextExpoSlide() {
+            expoSlideIndex = (expoSlideIndex + 1) % shuffledExpoSlides.length;
+            renderExpoSlide();
+            if (isExpoPlaying) startExpoTimer();
+        }
+
+        function prevExpoSlide() {
+            expoSlideIndex = (expoSlideIndex - 1 + shuffledExpoSlides.length) % shuffledExpoSlides.length;
+            renderExpoSlide();
+            if (isExpoPlaying) startExpoTimer();
+        }
+
+        function startExpoTimer() {
+            clearInterval(expoSlideTimer);
+            expoSlideTimer = setInterval(() => {
+                expoSlideIndex = (expoSlideIndex + 1) % shuffledExpoSlides.length;
+                renderExpoSlide();
+            }, 5500);
+        }
+
+        function toggleExpoSlideshow() {
+            isExpoPlaying = !isExpoPlaying;
+            document.getElementById('expo-icon-pause').classList.toggle('hidden', !isExpoPlaying);
+            document.getElementById('expo-icon-play').classList.toggle('hidden', isExpoPlaying);
+            document.getElementById('expo-play-text').textContent = isExpoPlaying ? 'Pausar' : 'Reanudar';
+
+            if (isExpoPlaying) {
+                startExpoTimer();
+            } else {
+                clearInterval(expoSlideTimer);
+            }
+        }
+
+        function openCurrentExpoSlide() {
+            const slide = shuffledExpoSlides[expoSlideIndex];
+            if (!slide) return;
+            const venue = expoVenues[slide.sede] || expoVenues.acua;
+
+            if (isExpoPlaying) {
+                resumeExpoOnLightboxClose = true;
+                clearInterval(expoSlideTimer);
+            }
+            openLightbox(slide.src, venue.name, true);
+        }
+
+        // ==================== MODAL DE AUDIOGUÍAS (QR) ====================
+        const qrAudioguias = {
+            acua: {
+                title: 'Audioguía · Sala ACUA (UCLM)',
+                subtitle: 'Escanea el código QR o pulsa el botón para abrir la audioguía directamente.',
+                btnClass: 'bg-blue-600 hover:bg-blue-700',
+                items: [
+                    {
+                        src: 'img/audioguia_ACUA.png',
+                        label: 'Recorrido Sala ACUA',
+                        url: 'https://uclm-visilab.github.io/#/acua/1'
+                    }
+                ]
+            },
+            etsii: {
+                title: 'Audioguías · ETS de Ingeniería Industrial',
+                subtitle: 'Accede directamente a cada parte (una vez dentro podrás moverte entre los tres audios con las flechas).',
+                btnClass: 'bg-red-600 hover:bg-red-700',
+                items: [
+                    {
+                        src: 'img/audioguia_1_ETSII.png',
+                        label: 'Audioguía 1',
+                        url: 'https://uclm-visilab.github.io/#/etsii/1'
+                    },
+                    {
+                        src: 'img/audioguia_2_ETSII.png',
+                        label: 'Audioguía 2',
+                        url: 'https://uclm-visilab.github.io/#/etsii/2'
+                    },
+                    {
+                        src: 'img/audioguia_3_ETSII.png',
+                        label: 'Audioguía 3',
+                        url: 'https://uclm-visilab.github.io/#/etsii/3'
+                    }
+                ]
+            }
+        };
+
+        function openQrModal(venueKey) {
+            const data = qrAudioguias[venueKey];
+            if (!data) return;
+
+            const card = document.getElementById('qr-modal-card');
+            const grid = document.getElementById('qr-modal-grid');
+            const isSingle = data.items.length === 1;
+
+            document.getElementById('qr-modal-title').textContent = data.title;
+            document.getElementById('qr-modal-subtitle').textContent = data.subtitle;
+
+            // Ajusta el ancho de la ventana según tenga 1 o 3 códigos QR
+            card.classList.toggle('max-w-md', isSingle);
+            card.classList.toggle('max-w-3xl', !isSingle);
+
+            grid.className = isSingle
+                ? 'grid grid-cols-1 max-w-[260px] mx-auto gap-6'
+                : 'grid grid-cols-1 sm:grid-cols-3 gap-6';
+
+            grid.innerHTML = data.items.map(item => `
+                <div class="flex flex-col items-center text-center bg-slate-50 border border-slate-200 rounded-xl p-4">
+                    <a href="${item.url}" target="_blank" rel="noopener noreferrer" title="Abrir ${item.label}" class="bg-white p-2.5 rounded-lg border border-slate-100 shadow-sm w-full max-w-[200px] aspect-square flex items-center justify-center hover:scale-[1.02] transition-transform">
+                        <img src="${item.src}" alt="${item.label}" class="w-full h-full object-contain">
+                    </a>
+                    <p class="mt-3 text-sm font-bold text-slate-800">${item.label}</p>
+                    <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="mt-2.5 w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg ${data.btnClass} text-white text-xs font-semibold transition">
+                        Escuchar audio &nearr;
+                    </a>
+                </div>
+            `).join('');
+
+            const modal = document.getElementById('qr-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeQrModal() {
+            const modal = document.getElementById('qr-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !document.getElementById('qr-modal').classList.contains('hidden')) {
+                closeQrModal();
+            }
+        });
+
+    </script>
+</body>
+</html>
