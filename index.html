@@ -1660,27 +1660,30 @@
                 section.classList.add('hidden-section');
             });
             
-            // Elimina la clase activa de todos los enlaces (PC y móvil)
+            // Quita el resaltado de todos los enlaces (PC y móvil) y les devuelve el gris
             document.querySelectorAll('nav a').forEach(link => {
-                link.classList.remove('text-purple-600');
+                link.classList.remove('text-purple-600', 'md:underline', 'md:underline-offset-8', 'md:decoration-2', 'bg-purple-50');
+                link.classList.add('text-slate-600');
             });
             
-            // Muestra la sección target
+            // Muestra la sección target (o inicio si no existe)
             const targetSection = document.getElementById(targetId);
-            if (targetSection) {
-                targetSection.classList.remove('hidden-section');
-                // Colorear el enlace activo en PC y en móvil
-                document.querySelectorAll(`nav a[href="#${targetId}"]`).forEach(link => {
-                    link.classList.add('text-purple-600');
-                });
-            } else {
-                document.getElementById('inicio').classList.remove('hidden-section');
-            }
+            const activeId = targetSection ? targetId : 'inicio';
+            document.getElementById(activeId).classList.remove('hidden-section');
+
+            // Marca el enlace activo en PC (morado y subrayado) y en móvil (morado y fondo suave)
+            document.querySelectorAll(`nav a[href="#${activeId}"]`).forEach(link => {
+                link.classList.remove('text-slate-600');
+                link.classList.add('text-purple-600', 'md:underline', 'md:underline-offset-8', 'md:decoration-2');
+                if (link.closest('#mobile-menu')) {
+                    link.classList.add('bg-purple-50');
+                }
+            });
             
             closeMobileMenu();
             window.scrollTo(0, 0);
 
-            if (targetId === 'inicio' || !targetSection) {
+            if (activeId === 'inicio') {
                 shuffleExpoSlides();
                 renderExpoSlide();
                 if (isExpoPlaying) startExpoTimer();
