@@ -355,7 +355,7 @@
                         Charlas (3)
                     </button>
                     <button onclick="showActivityTab('talleres')" id="tab-talleres" class="activity-tab px-5 py-2.5 rounded-full text-sm font-semibold transition bg-white text-slate-600 border border-slate-200 hover:border-purple-300 hover:text-purple-600">
-                        Talleres (4)
+                        Talleres (5)
                     </button>
                     <button onclick="showActivityTab('visitas')" id="tab-visitas" class="activity-tab px-5 py-2.5 rounded-full text-sm font-semibold transition bg-white text-slate-600 border border-slate-200 hover:border-purple-300 hover:text-purple-600">
                         Visitas Escolares ETSII
@@ -413,6 +413,22 @@
 
                 <!-- ========== SUBSECCIÓN 2: TALLERES ========== -->
                 <div id="panel-talleres" class="activity-panel hidden-section space-y-6 fade-in">
+
+                    <!-- Ciudad Real: 6–17 Jul 2026 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col md:flex-row gap-6">
+                        <div class="md:w-1/4 border-b md:border-b-0 md:border-r border-slate-100 pb-4 md:pb-0 md:pr-4 flex flex-col justify-center">
+                            <span class="text-sm font-bold text-emerald-600 uppercase tracking-wider">6 – 17 Jul 2026</span>
+                            <span class="text-xl font-light text-slate-800">2 créditos ECTS</span>
+                            <span class="text-xs bg-emerald-100 text-emerald-700 px-2 py-1 rounded inline-block mt-2 w-max">Ciudad Real · Curso</span>
+                        </div>
+                        <div class="md:w-3/4">
+                            <h4 class="text-xl font-bold text-slate-900 mb-2">"Curso de Impresión 3D y Sistemas de Microscopía con Raspberry Pi"</h4>
+                            <p class="text-slate-600 text-sm mb-2">Imparten: <strong>Lucía Sánchez</strong> y <strong>Mª Gloria Bueno</strong>, con la colaboración de <strong>Alberto Díaz-Maroto</strong> y <strong>María Blanco</strong>.</p>
+                            <p class="text-slate-500 text-sm mb-3">Curso práctico impartido en la ETSII dedicado al diseño e impresión 3D y al montaje y desarrollo de sistemas de microscopía basados en Raspberry Pi.</p>
+                            <p class="text-xs font-semibold text-slate-400">📍 ETS de Ingeniería Industrial (UCLM), Ciudad Real · 2 créditos ECTS</p>
+                        </div>
+                    </div>
+
                     <!-- Ciudad Real: 7 Nov -->
                     <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col md:flex-row gap-6">
                         <div class="md:w-1/4 border-b md:border-b-0 md:border-r border-slate-100 pb-4 md:pb-0 md:pr-4 flex flex-col justify-center">
@@ -551,6 +567,25 @@
                         <h3 class="text-2xl font-bold text-slate-900 mb-8">Charlas y talleres</h3>
                         
                         <div class="space-y-10">
+                            <!-- 6 al 17 de Julio -->
+                            <div class="grid md:grid-cols-4 gap-6 items-start">
+                                <div class="md:col-span-1 border-t-2 border-slate-300 pt-3">
+                                    <span class="block text-base font-bold text-slate-800">6 – 17 de Julio</span>
+                                    <span class="text-xs text-slate-500 uppercase tracking-wider">2026 · Ciudad Real</span>
+                                </div>
+                                <div class="md:col-span-3 space-y-4">
+                                    <!-- Curso Impresión 3D y Microscopía -->
+                                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+                                        <div class="flex flex-wrap items-center gap-2 mb-2">
+                                            <span class="text-xs font-bold bg-emerald-100 text-emerald-700 px-2.5 py-0.5 rounded-full">Curso</span>
+                                            <span class="text-xs font-semibold text-slate-500">2 créditos ECTS</span>
+                                        </div>
+                                        <h4 class="text-lg font-bold text-slate-900 mb-1">"Curso de Impresión 3D y Sistemas de Microscopía con Raspberry Pi"</h4>
+                                        <p class="text-slate-600 text-sm"><strong>Lucía Sánchez</strong> y <strong>Mª Gloria Bueno</strong>, con la colaboración de <strong>Alberto Díaz-Maroto</strong> y <strong>María Blanco</strong> · 📍 ETS de Ingeniería Industrial (UCLM), Ciudad Real</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
                             <!-- 7 de Noviembre -->
                             <div class="grid md:grid-cols-4 gap-6 items-start">
                                 <div class="md:col-span-1 border-t-2 border-slate-300 pt-3">
@@ -1046,7 +1081,10 @@
             <div class="max-w-7xl mx-auto px-4 py-14 sm:px-6 lg:px-8">
                 <!-- Submenú minimalista con línea inferior -->
                 <div class="flex overflow-x-auto sm:flex-wrap sm:justify-center gap-5 sm:gap-6 border-b border-slate-200 mb-10 sm:mb-12 pb-px">
-                    <button onclick="showGalleryTab('visita1')" id="gtab-visita1" class="gallery-tab whitespace-nowrap flex-shrink-0 pb-4 px-2 text-sm font-semibold border-b-2 border-purple-600 text-purple-600 transition">
+                    <button onclick="showGalleryTab('curso3d')" id="gtab-curso3d" class="gallery-tab whitespace-nowrap flex-shrink-0 pb-4 px-2 text-sm font-semibold border-b-2 border-purple-600 text-purple-600 transition">
+                        Curso 3D y Microscopía (6–17 Jul)
+                    </button>
+                    <button onclick="showGalleryTab('visita1')" id="gtab-visita1" class="gallery-tab whitespace-nowrap flex-shrink-0 pb-4 px-2 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300 transition">
                         1ª Visita ETSII (12 Nov)
                     </button>
                     <button onclick="showGalleryTab('visita2')" id="gtab-visita2" class="gallery-tab whitespace-nowrap flex-shrink-0 pb-4 px-2 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300 transition">
@@ -1066,8 +1104,45 @@
                     </button>
                 </div>
 
+                <!-- ÁLBUM 0: Curso Impresión 3D y Microscopía -->
+                <div id="gpanel-curso3d" class="gallery-panel fade-in bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="mb-6">
+                        <h3 class="text-xl font-bold text-slate-900">Curso de Impresión 3D y Sistemas de Microscopía con Raspberry Pi (6–17 de julio)</h3>
+                        <p class="text-sm text-slate-500">ETS de Ingeniería Industrial (UCLM) · 2 créditos ECTS</p>
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/3efab734-f3b1-473e-b570-76e078a4136c.JPG', 'Curso Impresión 3D y Microscopía')">
+                            <img src="img/3efab734-f3b1-473e-b570-76e078a4136c.JPG" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Curso Impresión 3D y Microscopía - Foto 1">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/4c548f88-6093-4cb8-922a-15c19a629100.JPG', 'Curso Impresión 3D y Microscopía')">
+                            <img src="img/4c548f88-6093-4cb8-922a-15c19a629100.JPG" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Curso Impresión 3D y Microscopía - Foto 2">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/84b0a879-d9e2-4cc3-934e-351774c842f0.JPG', 'Curso Impresión 3D y Microscopía')">
+                            <img src="img/84b0a879-d9e2-4cc3-934e-351774c842f0.JPG" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Curso Impresión 3D y Microscopía - Foto 3">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/567c4a6f-bc9b-4335-ae51-ab225b996e4d.JPG', 'Curso Impresión 3D y Microscopía')">
+                            <img src="img/567c4a6f-bc9b-4335-ae51-ab225b996e4d.JPG" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Curso Impresión 3D y Microscopía - Foto 4">
+                        </div>
+                        <!-- Vídeo (silenciado) -->
+                        <div class="relative aspect-square overflow-hidden rounded-lg bg-slate-900 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/1846e1fd-0353-4c68-8802-d2b8f59d9b19.mp4', 'Curso Impresión 3D y Microscopía')">
+                            <video src="img/1846e1fd-0353-4c68-8802-d2b8f59d9b19.mp4#t=0.1" muted playsinline preload="metadata" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 pointer-events-none"></video>
+                            <div class="absolute inset-0 flex items-center justify-center bg-slate-950/25 group-hover:bg-slate-950/15 transition">
+                                <span class="w-11 h-11 rounded-full bg-slate-900/75 text-white flex items-center justify-center shadow-lg border border-white/20">
+                                    <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/b5ecd97e-6355-4967-ae40-0a652c802f11.JPG', 'Curso Impresión 3D y Microscopía')">
+                            <img src="img/b5ecd97e-6355-4967-ae40-0a652c802f11.JPG" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Curso Impresión 3D y Microscopía - Foto 5">
+                        </div>
+                        <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/b756d614-4de4-45f9-be2c-2888cd126405.JPG', 'Curso Impresión 3D y Microscopía')">
+                            <img src="img/b756d614-4de4-45f9-be2c-2888cd126405.JPG" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Curso Impresión 3D y Microscopía - Foto 6">
+                        </div>
+                    </div>
+                </div>
+
                 <!-- ÁLBUM 1: 1ª Visita ETSII -->
-                <div id="gpanel-visita1" class="gallery-panel fade-in bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-sm">
+                <div id="gpanel-visita1" class="gallery-panel hidden-section fade-in bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-sm">
                     <div class="mb-6">
                         <h3 class="text-xl font-bold text-slate-900">1ª Visita Sala ETSII (12 de noviembre)</h3>
                         <p class="text-sm text-slate-500">Colegio Hermano Gárate · 4º de la ESO</p>
@@ -1255,7 +1330,7 @@
                 <div id="gpanel-taller28nov" class="gallery-panel hidden-section fade-in bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-sm">
                     <div class="mb-6">
                         <h3 class="text-xl font-bold text-slate-900">Taller «Detectives de lo invisible: de la hoja al píxel con la IA» (28 de noviembre)</h3>
-                        <p class="text-sm text-slate-500">Biblioteca Pública del Estado (Ciudad Real) · Impartido por Mª Gloria Bueno (VISILAB-UCLM)</p>
+                        <p class="text-sm text-slate-500">Biblioteca Pública del Estado (Ciudad Real) · Imparte: Mª Gloria Bueno (VISILAB-UCLM)</p>
                     </div>
                     <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                         <div class="aspect-square overflow-hidden rounded-lg bg-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="openLightbox('img/6cdb003b-2afa-4018-b0f6-c5693a2de221.jpg', 'Taller BPE (28 Nov)')">
@@ -1424,7 +1499,7 @@
             <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-6">
                 Organizan, colaboran y financian
             </p>
-            <div class="grid grid-cols-2 md:grid-cols-3 gap-x-8 md:gap-x-12 gap-y-8 items-center justify-items-center max-w-5xl mx-auto">
+            <div class="flex flex-wrap justify-center items-center gap-x-10 md:gap-x-14 gap-y-8 max-w-5xl mx-auto">
                 <a href="https://www.uclm.es/ciudad-real/etsii" target="_blank" rel="noopener noreferrer" class="hover:opacity-80 hover:scale-105 transition">
                     <img src="img/logo_etsii.png" alt="ETS de Ingeniería Industrial de Ciudad Real" class="h-20 md:h-24 -my-2 w-auto max-w-full object-contain">
                 </a>
@@ -1437,17 +1512,20 @@
                 <a href="https://visilab.etsii.uclm.es/?page_id=1029" target="_blank" rel="noopener noreferrer" class="hover:opacity-80 hover:scale-105 transition">
                     <img src="img/logo_visilab.png" alt="Grupo VISILAB" class="h-11 md:h-12 w-auto max-w-full object-contain">
                 </a>
-                <a href="https://www.csic.es/es" target="_blank" rel="noopener noreferrer" class="hover:opacity-80 hover:scale-105 transition">
+                <a href="https://www.io.csic.es/" target="_blank" rel="noopener noreferrer" class="hover:opacity-80 hover:scale-105 transition">
                     <img src="img/logo_csic.png" alt="CSIC - Instituto de Óptica" class="h-11 md:h-12 w-auto max-w-full object-contain">
                 </a>
                 <img src="img/logo_opticai.png" alt="OPTIC AI" class="h-11 md:h-12 w-auto max-w-full object-contain">
+                <a href="https://www.microscom.eu" target="_blank" rel="noopener noreferrer" class="hover:opacity-80 hover:scale-105 transition">
+                    <img src="img/logo_microscom.png" alt="MICROSCOM" class="h-11 md:h-12 w-auto max-w-full object-contain">
+                </a>
             </div>
         </div>
 
         <!-- Copyright -->
         <div class="border-t border-slate-100 py-6 px-4 text-center">
             <p class="text-slate-500 text-sm font-medium">&copy; 2026 Proyecto MICROLIVE - Ciudad Real.</p>
-            <p class="text-slate-400 text-xs mt-1">Apoyado por UCLM, CSIC y FECYT.</p>
+            <p class="text-slate-400 text-xs mt-1">Financiado por FECYT. Apoyado por UCLM e IO-CSIC.</p>
         </div>
     </footer>
 
@@ -1463,7 +1541,7 @@
     <div id="lightbox" class="fixed inset-0 z-[100] bg-slate-950/60 hidden flex-col items-center justify-center p-4 backdrop-blur-md select-none overflow-hidden touch-none" onclick="handleLightboxBackdropClick()">
         <!-- Barra superior: controles de zoom y cerrar -->
         <div class="fixed top-4 right-4 z-30 flex items-center gap-1.5" onclick="event.stopPropagation()">
-            <div class="flex items-center bg-slate-900/65 backdrop-blur-sm rounded-full p-1 border border-white/10 text-white">
+            <div id="lightbox-zoom-controls" class="flex items-center bg-slate-900/65 backdrop-blur-sm rounded-full p-1 border border-white/10 text-white">
                 <button id="lightbox-zoom-reset" onclick="resetLightboxZoom(true)" class="hidden p-1.5 rounded-full hover:bg-white/20 text-purple-300 transition" aria-label="Restablecer al 100%" title="Restablecer al 100%">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
                 </button>
@@ -1492,9 +1570,10 @@
             <svg class="w-5 h-5 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
         </button>
 
-        <!-- Imagen Principal -->
+        <!-- Imagen / Vídeo Principal -->
         <div class="relative flex items-center justify-center max-w-full p-1 sm:p-4">
             <img id="lightbox-img" src="" alt="" draggable="false" onclick="event.stopPropagation()" class="relative z-10 max-h-[70vh] max-w-[90vw] sm:max-w-[82vw] rounded-lg shadow-2xl object-contain touch-none">
+            <video id="lightbox-video" src="" muted loop playsinline controls onclick="event.stopPropagation()" class="hidden relative z-10 max-h-[70vh] max-w-[90vw] sm:max-w-[82vw] rounded-lg shadow-2xl bg-black"></video>
         </div>
 
         <!-- Pie de foto y contador -->
@@ -1662,7 +1741,7 @@
             } else {
                 const activePanel = document.querySelector('.gallery-panel:not(.hidden-section)');
                 if (activePanel) {
-                    currentAlbumImages = Array.from(activePanel.querySelectorAll('img')).map(img => img.getAttribute('src'));
+                    currentAlbumImages = Array.from(activePanel.querySelectorAll('img, video')).map(el => el.getAttribute('src').split('#')[0]);
                     currentLightboxIndex = currentAlbumImages.indexOf(src);
                     if (currentLightboxIndex === -1) currentLightboxIndex = 0;
                 } else {
@@ -1683,55 +1762,90 @@
         function renderLightbox() {
             resetLightboxZoom(false);
             const img = document.getElementById('lightbox-img');
+            const video = document.getElementById('lightbox-video');
+            const zoomControls = document.getElementById('lightbox-zoom-controls');
             const captionEl = document.getElementById('lightbox-caption');
             const thumbsContainer = document.getElementById('lightbox-thumbs');
             const arrows = document.querySelectorAll('#lightbox button[onclick*="changeLightboxImage"]');
-            
-            img.src = currentAlbumImages[currentLightboxIndex];
-            const isMultiple = currentAlbumImages.length > 1;
 
-            // Muestra u oculta flechas y contador según si es foto individual o álbum
+            const currentSrc = currentAlbumImages[currentLightboxIndex];
+            const isVideo = /\.(mp4|webm|ogg)$/i.test(currentSrc);
+
+            if (isVideo) {
+                img.classList.add('hidden');
+                if (zoomControls) zoomControls.classList.add('hidden');
+                video.classList.remove('hidden');
+                video.src = currentSrc;
+                video.muted = true;
+                video.currentTime = 0;
+                video.play().catch(() => {});
+            } else {
+                video.pause();
+                video.removeAttribute('src');
+                video.load();
+                video.classList.add('hidden');
+                img.classList.remove('hidden');
+                if (zoomControls) zoomControls.classList.remove('hidden');
+                img.src = currentSrc;
+            }
+
+            const isMultiple = currentAlbumImages.length > 1;
             arrows.forEach(btn => btn.classList.toggle('hidden', !isMultiple));
             captionEl.textContent = isMultiple
                 ? `${currentLightboxCaption} (${currentLightboxIndex + 1} / ${currentAlbumImages.length})`
                 : currentLightboxCaption;
 
-            // Genera la tira de miniaturas solo si hay varias fotos
             thumbsContainer.innerHTML = '';
             if (!isMultiple) return;
 
-            currentAlbumImages.forEach((imgSrc, index) => {
+            currentAlbumImages.forEach((mediaSrc, index) => {
                 const isActive = index === currentLightboxIndex;
-                const thumb = document.createElement('img');
-                thumb.src = imgSrc;
-                thumb.alt = `Miniatura ${index + 1}`;
-                thumb.className = `w-14 h-14 sm:w-16 sm:h-16 object-cover rounded-md cursor-pointer transition-all duration-200 ${
-                    isActive
-                        ? 'ring-2 ring-purple-400 scale-110 opacity-100 shadow-lg'
-                        : 'opacity-45 hover:opacity-80'
-                }`;
-                thumb.onclick = () => {
-                    thumb.blur();
+                const isThumbVideo = /\.(mp4|webm|ogg)$/i.test(mediaSrc);
+                let thumbEl;
+
+                if (isThumbVideo) {
+                    const wrap = document.createElement('div');
+                    wrap.className = `relative w-14 h-14 sm:w-16 sm:h-16 rounded-md overflow-hidden bg-slate-900 cursor-pointer transition-all duration-200 flex-shrink-0 ${
+                        isActive ? 'ring-2 ring-purple-400 scale-110 opacity-100 shadow-lg' : 'opacity-45 hover:opacity-80'
+                    }`;
+                    wrap.innerHTML = `
+                        <video src="${mediaSrc}" muted playsinline preload="metadata" class="w-full h-full object-cover pointer-events-none"></video>
+                        <span class="absolute inset-0 flex items-center justify-center bg-black/30 text-white pointer-events-none">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        </span>
+                    `;
+                    thumbEl = wrap;
+                } else {
+                    const thumb = document.createElement('img');
+                    thumb.src = mediaSrc;
+                    thumb.alt = `Miniatura ${index + 1}`;
+                    thumb.className = `w-14 h-14 sm:w-16 sm:h-16 object-cover rounded-md cursor-pointer transition-all duration-200 ${
+                        isActive ? 'ring-2 ring-purple-400 scale-110 opacity-100 shadow-lg' : 'opacity-45 hover:opacity-80'
+                    }`;
+                    thumbEl = thumb;
+                }
+
+                thumbEl.onclick = () => {
+                    thumbEl.blur();
                     currentLightboxIndex = index;
                     renderLightbox();
                 };
-                thumbsContainer.appendChild(thumb);
+                thumbsContainer.appendChild(thumbEl);
 
                 if (isActive) {
-                    setTimeout(() => thumb.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }), 10);
+                    setTimeout(() => thumbEl.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }), 10);
                 }
             });
         }
 
-        function changeLightboxImage(direction) {
-            if (currentAlbumImages.length <= 1) return;
-            // Bucle circular: de la última vuelve a la primera y viceversa
-            currentLightboxIndex = (currentLightboxIndex + direction + currentAlbumImages.length) % currentAlbumImages.length;
-            renderLightbox();
-        }
-
         function closeLightbox() {
             resetLightboxZoom(false);
+            const video = document.getElementById('lightbox-video');
+            if (video) {
+                video.pause();
+                video.removeAttribute('src');
+                video.load();
+            }
             const lightbox = document.getElementById('lightbox');
             lightbox.classList.add('hidden');
             lightbox.classList.remove('flex');
@@ -1743,6 +1857,13 @@
                     startExpoTimer();
                 }
             }
+        }
+
+        function changeLightboxImage(direction) {
+            if (currentAlbumImages.length <= 1) return;
+            // Bucle circular: de la última vuelve a la primera y viceversa
+            currentLightboxIndex = (currentLightboxIndex + direction + currentAlbumImages.length) % currentAlbumImages.length;
+            renderLightbox();
         }
 
         document.addEventListener('keydown', (e) => {
@@ -1963,6 +2084,7 @@
 
         // Zoom con la rueda del ratón hacia el puntero (suave tanto en ratón como en touchpad)
         lightboxEl.addEventListener('wheel', (e) => {
+            if (lightboxImgEl.classList.contains('hidden')) return;
             if (lightboxEl.classList.contains('hidden')) return;
             if (e.target.closest('#lightbox-thumbs-wrap')) return;
             e.preventDefault();
