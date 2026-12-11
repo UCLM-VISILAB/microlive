@@ -31,4 +31,4 @@ El proyecto conecta microscopía, arte e Inteligencia Artificial para acercar el
 
 ## Créditos y financiación
 
-Proyecto impulsado por **VISILAB (ETSII - UCLM)** y el **Instituto de Óptica (CSIC)** con el apoyo de la **FECYT** (Ministerio de Ciencia, Innovación y Universidades).
+Proyecto impulsado por **VISILAB (ETSII - UCLM)** y el **Instituto de Óptica (CSIC)** con la financiación de la **FECYT** (Ministerio de Ciencia, Innovación y Universidades).
